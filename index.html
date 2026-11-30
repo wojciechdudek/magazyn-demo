@@ -135,6 +135,9 @@
   .say2 .x { color:#9fe6ff; }
   .sl2 { font-size:8.5px; font-weight:650; fill:#cfcce0; } .sl2 b, .sl2 .v { font-size:12px; font-weight:800; }
 
+  #ch { background:none; margin-top:2px; cursor:default; }
+  .ic .say2 { min-height:2.7em; } .ic .say2.whyl { min-height:4.1em; }
+
   /* PLAN (sticky) */
   .plan { position:sticky; top:8px; z-index:5; background:rgba(14,13,24,.86); padding:12px; box-shadow:0 22px 44px -22px #000; }
   .planhead { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
@@ -248,32 +251,69 @@
     </defs></svg>
     <div class="ill one">
       <figure class="ic">
-        <svg id="ic" viewBox="0 0 360 212" role="img" aria-label="Doba od szóstej do szóstej. Biała schodkowa linia to próg w każdej porze, różowa linia to stan magazynu, który nigdy nie schodzi poniżej progu.">
-          <defs><clipPath id="icc"><rect x="318" y="34" width="28" height="130" rx="8"/></clipPath></defs>
-          <g id="icZones"></g>
-          <path id="icSunA" fill="#ffc23d" opacity=".16"/><text id="icSunT" class="it" text-anchor="middle" style="fill:#ffd98a"></text>
-          <path id="icArea" fill="url(#ihatch)" opacity=".5"/>
-          <path id="icGhost" fill="none" stroke="#ff4d8d" stroke-width="2" opacity=".25" stroke-linejoin="round"/>
-          <path id="icLine" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-          <path id="icSocL" fill="none" stroke="#ff4d8d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-          <g id="icLabs"></g>
-          <line x1="14" x2="300" y1="164" y2="164" stroke="#fff" stroke-opacity=".25"/>
-          <g id="icAxis"></g>
-          <line id="icNowD" x2="346" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/>
-          <line id="icNow" y1="26" y2="164" stroke="#fff" stroke-width="1.2" stroke-opacity=".7"/><text id="icNowT" y="21" class="it w" text-anchor="middle" style="font-weight:800">teraz</text>
-          <circle id="icNowC" r="5" fill="#fff" stroke="#ff4d8d" stroke-width="3"/>
-          <rect x="325" y="28" width="14" height="7" rx="2.5" fill="#fff" opacity=".3"/>
-          <rect x="318" y="34" width="28" height="130" rx="8" fill="#07070d"/>
-          <g clip-path="url(#icc)"><rect id="icLiq" x="318" y="34" width="28" height="130" fill="url(#iliq)"/></g>
-          <rect x="318" y="34" width="28" height="130" rx="8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
-          <line id="icThrL" x1="312" x2="352" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-          <text id="icSoc" x="332" y="22" class="it num" text-anchor="middle" style="font-size:11px"></text>
-          <text x="332" y="178" class="it" text-anchor="middle">magazyn</text>
+        <div class="hero">
+        <svg id="ic" viewBox="0 0 360 262" role="img" aria-label="Dom z panelem na dachu, falownik, magazyn energii i słup sieci. Zegar doby pokazuje cztery pory i próg każdej z nich; linia na magazynie to próg aktualnej pory.">
+          <defs>
+            <linearGradient id="icSky" x1="0" y1="0" x2="0" y2="1"><stop id="icSky1" offset="0" stop-color="#0b0f2a"/><stop id="icSky2" offset="1" stop-color="#161038"/></linearGradient>
+            <radialGradient id="icHalo"><stop offset="0" stop-color="#ffd76a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+            <clipPath id="icc"><rect x="104" y="170" width="22" height="51" rx="5"/></clipPath>
+            <clipPath id="icSkyClip"><rect width="360" height="226"/></clipPath>
+          </defs>
+          <rect width="360" height="262" fill="url(#icSky)"/>
+          
+          <g clip-path="url(#icSkyClip)"><path id="icArc" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1" stroke-dasharray="2 5"/><circle id="icSun" r="10" fill="#ffd76a"/></g>
+          <path d="M0,226 H360 V262 H0 Z" fill="#0b0a13"/><line x1="0" x2="360" y1="226" y2="226" stroke="#fff" stroke-opacity=".14"/>
+
+          <circle cx="64" cy="70" r="34" fill="#0a0a16" fill-opacity=".45"/>
+          <g fill="none" stroke-width="12">
+            <circle class="arc" data-p="3" cx="64" cy="70" r="34" stroke="#2bd4a4" stroke-dasharray="69.4 213.63" transform="rotate(240 64 70)"/>
+            <circle class="arc" data-p="0" cx="64" cy="70" r="34" stroke="#ff5d5d" stroke-dasharray="60.5 213.63" transform="rotate(0 64 70)"/>
+            <circle class="arc" data-p="1" cx="64" cy="70" r="34" stroke="#2bd4a4" stroke-dasharray="16 213.63" transform="rotate(105 64 70)"/>
+            <circle class="arc" data-p="2" cx="64" cy="70" r="34" stroke="#ff5d5d" stroke-dasharray="60.5 213.63" transform="rotate(135 64 70)"/>
+          </g>
+          <text x="40" y="32" class="it" text-anchor="end">22</text><text x="110" y="73" class="it">6</text><text x="53" y="119" class="it" text-anchor="middle">13</text><text x="31" y="107" class="it" text-anchor="end">15</text>
+          <text id="icTime" x="64" y="69" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff;font-variant-numeric:tabular-nums">06:00</text>
+          <text id="icP" x="64" y="81" class="it w" text-anchor="middle" style="font-weight:750;font-size:8px"></text>
+          <circle id="icDot" r="5.5" fill="#fff" stroke="#0b0b16" stroke-width="2.2"/>
+
+          <g fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"><path d="M22,226 V241 H170 V212"/><path d="M130,196 H160"/><path d="M233,146 C212,147 180,151 170,179"/><path d="M180,196 H232"/></g>
+          <path class="sp" id="sp-g" d="M22,226 V241 H170 V212"/><path class="sp" id="sp-b" d="M130,196 H160"/><path class="sp" id="sp-s" d="M233,146 C212,147 180,151 170,179"/><path class="sp" id="sp-h" d="M180,196 H232"/>
+
+          <g stroke="#9a97b3" stroke-width="3" stroke-linecap="round"><line x1="22" y1="152" x2="22" y2="226"/><line x1="10" y1="160" x2="34" y2="160"/><line x1="14" y1="170" x2="30" y2="170" stroke-width="2"/></g>
+
+          <rect x="100" y="164" width="30" height="62" rx="7" fill="#14131f" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+          <rect x="104" y="170" width="22" height="51" rx="5" fill="#07070d"/>
+          <g clip-path="url(#icc)"><rect id="icLiq" x="104" y="170" width="22" height="51" fill="url(#iliq)"/><g id="icHatch" class="thr"><rect x="104" y="0" width="22" height="60" fill="url(#ihatch)"/></g><rect id="icEmpty" x="104" y="170" width="22" height="0" fill="#07070d"/></g>
+          
+          <text id="icSoc" x="115" y="159" class="it num" text-anchor="middle" style="font-size:11px">80%</text>
+          <g id="icThr" class="thr"><line id="icThrL" x1="94" x2="136" y1="0" y2="0" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+            <rect id="icThrR" x="46" y="-8.5" width="46" height="17" rx="8.5" fill="#14101f" stroke="#fff" stroke-opacity=".7"/><text id="icThrT" x="69" y="3" class="it w" text-anchor="middle" style="font-weight:800;font-size:8.5px"></text></g>
+
+          <rect x="160" y="180" width="20" height="32" rx="4.5" fill="#1c1b2e" stroke="#fff" stroke-opacity=".45" stroke-width="1.3"/><circle cx="170" cy="188" r="2" fill="#3ddc97"/><path d="M165,197 h10 M165,203 h10" stroke="#fff" stroke-opacity=".35" stroke-width="1.3" stroke-linecap="round"/>
+
+          <path d="M220,152 L286,104 L352,152 Z" fill="#22213a" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="232" y="152" width="108" height="74" fill="#1a192b" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/>
+          <path d="M232,143 L272,114 L277.3,121.3 L237.3,150.3 Z" fill="#1d3a66" stroke="#7fb0ff" stroke-width="1"/>
+          
+          <path d="M245.3,133.3 L250.6,140.6 M258.7,123.7 L264,131" stroke="#7fb0ff" stroke-width=".8"/>
+          <rect x="250" y="168" width="24" height="22" rx="3" fill="#ffd76a" opacity=".5"/><path d="M262,168 V190 M250,179 H274" stroke="#1a192b" stroke-width="1.5"/>
+          <rect x="300" y="180" width="20" height="46" rx="2" fill="#0d0c18" stroke="#fff" stroke-opacity=".18"/><circle cx="316" cy="204" r="1.4" fill="#9a97b3"/>
+          <text x="22" y="256" class="it" text-anchor="middle">sieć</text><text x="115" y="256" class="it" text-anchor="middle">magazyn</text><text x="170" y="256" class="it" text-anchor="middle">falownik</text><text x="286" y="256" class="it" text-anchor="middle">dom</text>
         </svg>
-        <div class="leg"><span><i style="background:#fff"></i>próg: niżej magazyn nie oddaje</span><span><i style="background:#ff4d8d"></i>stan magazynu</span><span><i style="background:var(--cheap)"></i>tani prąd</span><span><i style="background:var(--bad)"></i>drogi prąd</span></div>
+          <div class="modesw" id="icModes"></div>
+        </div>
         <p class="say2" id="icLive"></p>
+        <svg id="ch" viewBox="0 0 360 128" role="img" aria-label="Plan doby: biała schodkowa linia to próg w każdej porze, różowa linia to stan magazynu.">
+          <g id="chZones"></g>
+          <path id="chSun" fill="#ffc23d" opacity=".16"/>
+          <path id="chArea" fill="url(#ihatch)" opacity=".5"/>
+          <path id="chGhost" fill="none" stroke="#ff4d8d" stroke-width="1.8" opacity=".25" stroke-linejoin="round"/>
+          <path id="chLine" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <path id="chSoc" fill="none" stroke="#ff4d8d" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <g id="chLabs"></g><g id="chAxis"></g>
+          <line id="chNow" y1="22" y2="92" stroke="#fff" stroke-width="1.2" stroke-opacity=".7"/><circle id="chNowC" r="4.5" fill="#fff" stroke="#ff4d8d" stroke-width="2.6"/>
+        </svg>
         <p class="say2 whyl" id="icWhy"></p>
-        <div class="ctl2"><span>tryb</span><div class="modesw st" id="icModes"></div></div>
         <div class="pills" id="icFacs"><span>z zewnątrz</span></div>
       </figure>
     </div>
@@ -507,23 +547,23 @@ $('tour').onclick = () => { if (tourTimer) stopTour(); else { $('plan').scrollIn
 $('ratio').oninput = (e) => { stopTour(); st.ratio = +e.target.value; render('Bilans z 7 dni zmienia tryb, a tryb zmienia obowiązujące wartości progów.'); };
 $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p === 'floor') st.floor = v; else st[sel.p][sel.m] = v; hl(PAR[sel.p].t); render(); };
 
-// ---------- schemat ----------
+// ---------- scenka + plan doby ----------
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
-  const X0 = 14, X1 = 300, Y0 = 164, K = 1.3, N = 288, xu = (u) => X0 + (X1 - X0) * u / 24, yv = (v) => Y0 - K * v, COL = { h:'#b48cff', t:'#ff7fae', f:'#e9e7f5' };
+  const BT = 170, BH = 51, yb = (v) => BT + BH * (1 - v / 100), COL = { h:'#b48cff', t:'#ff7fae', f:'#e9e7f5' }, YEL = '#ffc23d', BLU = '#4aa8ff', PNK = '#ff4d8d';
+  const X0 = 14, X1 = 346, Y0 = 92, K = .62, N = 288, xu = (u) => X0 + (X1 - X0) * u / 24, yv = (v) => Y0 - K * v;
   // doba liczona od 06:00: poranek, okno, wieczór, noc
   const PORA = [{ u:0, n:7, name:'poranek', cheap:false, th:'f', tn:'dolny próg' }, { u:7, n:2, name:'okno', cheap:true, th:'t', tn:'cel' }, { u:9, n:7, name:'wieczór', cheap:false, th:'f', tn:'dolny próg' }, { u:16, n:8, name:'noc', cheap:true, th:'h', tn:'poziom trzymania' }];
   const pora = (u) => u < 7 ? 0 : u < 9 ? 1 : u < 16 ? 2 : 3;
   const MODE = [
-    { name:'Zima', v:[30, 90, 30, 80], prod:null, rate:0, sunH:8,
+    { name:'Zima', v:[30, 90, 30, 80], sun:[7.7, 15.6, 128, 7], prod:null, rate:0, hump:5,
       h:'Zimą dach prawie nic nie da, więc cały poranek musi obsłużyć tani prąd z nocy.', t:'Zimą wieczór jest długi i drogi, a słońce nie pomoże. Sieć dobija prawie do pełna.' },
-    { name:'Przejściowy', v:[30, 80, 30, 60], prod:[3, 9.5], rate:5, sunH:18,
+    { name:'Przejściowy', v:[30, 80, 30, 60], sun:[6.4, 17.6, 152, 10], prod:[9, 15.5], rate:5, hump:11,
       h:'Część poranka pokryje słońce, więc noc trzyma mniej i zostawia miejsce na energię z dachu.', t:'Zwykle doładuje słońce. Sieć pomaga tylko przy słabej prognozie.' },
-    { name:'Lato', v:[30, 80, 30, 50], prod:[1, 12.5], rate:12, sunH:30,
+    { name:'Lato', v:[30, 80, 30, 50], sun:[4.7, 20.6, 174, 13], prod:[7, 18.5], rate:12, hump:18,
       h:'Latem dach szybko napełni magazyn, więc nocą wystarczy zapas na sam poranek.', t:'Latem ładuje słońce. Próg pilnuje, żeby magazyn nie oddał energii przed wieczorem.' } ];
-  const FLOOR = 'To zapas na zanik prądu. Jest taki sam w każdym trybie.';
-  const FACS = ['jutro pochmurno', 'dziś pochmurno', 'rano drogi skup', '14 dni bez pełna'];
-  let M = 0, F = null, u = 0, sim = [], cfg = null, lastKey = '';
+  const FLOOR = 'To zapas na zanik prądu. Jest taki sam w każdym trybie.', FACS = ['jutro pochmurno', 'dziś pochmurno', 'rano drogi skup', '14 dni bez pełna'];
+  let M = 0, F = null, u = 0, sim = [], cfg = null, lastKey = '', lastP = -1;
   const el = (n, a, txt) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
   function cur() { const s = { v:MODE[M].v.slice(), note:{} };
     if (F === 0) { if (M === 0) s.note.h = 'Jutro pochmurno: zimą bez zmian, noc i tak trzyma 80%.'; else { s.v[3] = Math.max(MODE[M - 1].v[3], s.v[3]); s.note.h = `Jutro pochmurno: próg nocy idzie w górę z ${MODE[M].v[3]}% na ${s.v[3]}%, bo jutro dach nie doładuje.`; } }
@@ -532,49 +572,61 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
     if (F === 3) { s.v[3] = 100; s.note.h = '14 dni bez pełnego ładowania: tej nocy próg to 100%, żeby wyrównać ogniwa.'; }
     return s; }
   function simulate(s) { const md = MODE[M], out = []; let soc = s.v[3];
-    for (let d = 0; d < 3; d++) for (let i = 0; i < N; i++) { const uu = i * 24 / N, p = pora(uu), thr = s.v[p], cheap = PORA[p].cheap, dh = 24 / N;
-      const pvOn = !s.bolt && md.prod && uu >= md.prod[0] && uu < md.prod[1], hold = s.hold && uu < 5; let mode;
+    for (let d = 0; d < 3; d++) for (let i = 0; i < N; i++) { const uu = i * 24 / N, t = (uu + 6) % 24, p = pora(uu), thr = s.v[p], cheap = PORA[p].cheap, dh = 24 / N;
+      const pvOn = !s.bolt && md.prod && t >= md.prod[0] && t < md.prod[1], hold = s.hold && t >= 6 && t < 11; let mode;
       if (pvOn && hold) mode = 'hold'; else if (pvOn && soc < 100) { soc = Math.min(100, soc + md.rate * dh); mode = 'sun'; } else if (pvOn) mode = 'full';
       else if (cheap && soc < thr - .3 && (p === 3 || M === 0 || s.bolt)) { soc = Math.min(thr, soc + 25 * dh); mode = 'grid'; }
       else if (soc > thr + .3) { soc = Math.max(thr, soc - (p === 2 ? 9.5 : 3) * dh); mode = 'dis'; } else mode = cheap ? 'wait' : 'floor';
       if (d === 2) out.push({ soc, mode, p, thr }); }
     return out; }
   const socPath = (n) => { let d = ''; for (let i = 0; i <= n && i < N; i++) d += (i ? 'L' : 'M') + xu(i * 24 / N).toFixed(1) + ',' + yv(sim[i].soc).toFixed(1); return d; };
-  function drawCfg() { cfg = cur(); sim = simulate(cfg); const s = cfg;
+  const sunXY = (f, A) => [248 - 106 * Math.cos(Math.PI * f), 226 - A * Math.sin(Math.PI * f)];
+  function drawCfg() { cfg = cur(); sim = simulate(cfg); const s = cfg, md = MODE[M];
     document.querySelectorAll('#icModes button').forEach((b, i) => b.classList.toggle('on', i === M)); document.querySelectorAll('#icFacs button').forEach((b, i) => b.classList.toggle('on', i === F));
-    let line = '', area = `M${xu(0)},${Y0}`; const labs = $('icLabs'); labs.innerHTML = '';
+    let line = '', area = `M${xu(0)},${Y0}`; const labs = $('chLabs'); labs.innerHTML = '';
     PORA.forEach((P, i) => { const xa = xu(P.u), xb = xu(P.u + P.n), y = yv(s.v[i]); line += (i ? 'L' : 'M') + `${xa},${y}L${xb},${y}`; area += `L${xa},${y}L${xb},${y}`;
-      const t = el('text', { x:(xa + xb) / 2, y: s.v[i] >= 85 && i !== 1 ? y + 14 : y - 7, class:'sl2', 'text-anchor':'middle' }); const changed = cfg.note[P.th] && s.v[i] !== MODE[M].v[i];
+      const changed = cfg.note[P.th] && s.v[i] !== md.v[i], t = el('text', { x:(xa + xb) / 2, y: s.v[i] >= 95 ? y + 13 : y - 6, class:'sl2', 'text-anchor':'middle' });
       t.innerHTML = (i === 1 ? '' : P.tn + ' ') + `<tspan class="v" fill="${changed ? '#7ee3ff' : COL[P.th]}">${s.v[i]}%</tspan>`; labs.append(t);
-      if (i === 1) labs.append(el('text', { x:(xa + xb) / 2, y: y - 19, class:'sl2', 'text-anchor':'middle' }, 'cel')); });
-    $('icLine').setAttribute('d', line); $('icArea').setAttribute('d', area + `L${xu(24)},${Y0}Z`); $('icGhost').setAttribute('d', socPath(N - 1));
-    const md = MODE[M]; if (md.prod && !s.bolt) { const [a, b] = md.prod; let d = `M${xu(a)},${Y0}`; for (let q = 0; q <= 20; q++) { const f = q / 20; d += `L${xu(a + (b - a) * f).toFixed(1)},${(Y0 - md.sunH * Math.sin(Math.PI * f)).toFixed(1)}`; } $('icSunA').setAttribute('d', d + 'Z'); $('icSunT').textContent = 'słońce'; $('icSunT').setAttribute('x', xu((a + b) / 2)); $('icSunT').setAttribute('y', Y0 - 4); }
-    else { $('icSunA').setAttribute('d', ''); $('icSunT').textContent = ''; }
-    lastKey = ''; }
-  // stałe: strefy i oś
-  PORA.forEach((P) => { const xa = xu(P.u), xb = xu(P.u + P.n), c = P.cheap ? '#2bd4a4' : '#ff5d5d';
-    $('icZones').append(el('rect', { x:xa, y:26, width:xb - xa, height:138, fill:c, opacity:.07 })); $('icZones').append(el('rect', { x:xa + 1, y:168, width:xb - xa - 2, height:5, rx:2.5, fill:c, opacity:.85 }));
-    $('icAxis').append(el('text', { x:xa, y:186, class:'it', 'text-anchor': P.u ? 'middle' : 'start' }, String((P.u + 6) % 24).padStart(2, '0')));
-    const nm = el('text', { x:(xa + xb) / 2, y:200, class:'it w', 'text-anchor':'middle' }, P.name); nm.dataset.p = PORA.indexOf(P); nm.setAttribute('class', 'it pn'); $('icAxis').append(nm); });
-  $('icAxis').append(el('text', { x:xu(24), y:186, class:'it', 'text-anchor':'end' }, '06'));
+      if (i === 1) labs.append(el('text', { x:(xa + xb) / 2, y:y - 18, class:'sl2', 'text-anchor':'middle' }, 'cel')); });
+    $('chLine').setAttribute('d', line); $('chArea').setAttribute('d', area + `L${xu(24)},${Y0}Z`); $('chGhost').setAttribute('d', socPath(N - 1));
+    if (md.prod && !s.bolt) { const a = md.prod[0] - 6, b = md.prod[1] - 6; let d = `M${xu(a)},${Y0}`; for (let q = 0; q <= 20; q++) { const f = q / 20; d += `L${xu(a + (b - a) * f).toFixed(1)},${(Y0 - md.hump * Math.sin(Math.PI * f)).toFixed(1)}`; } $('chSun').setAttribute('d', d + 'Z'); } else $('chSun').setAttribute('d', '');
+    let d = ''; for (let q = 0; q <= 24; q++) { const [x, y] = sunXY(q / 24, md.sun[2]); d += (q ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } $('icArc').setAttribute('d', d);
+    lastKey = ''; lastP = -1; }
+  PORA.forEach((P, i) => { const xa = xu(P.u), xb = xu(P.u + P.n), c = P.cheap ? '#2bd4a4' : '#ff5d5d';
+    $('chZones').append(el('rect', { x:xa, y:22, width:xb - xa, height:70, fill:c, opacity:.07 })); $('chZones').append(el('rect', { x:xa + 1, y:96, width:xb - xa - 2, height:4, rx:2, fill:c, opacity:.85 }));
+    $('chAxis').append(el('text', { x:xa, y:112, class:'it', 'text-anchor': P.u ? 'middle' : 'start' }, String((P.u + 6) % 24).padStart(2, '0')));
+    const nm = el('text', { x:(xa + xb) / 2, y:124, class:'it pn', 'text-anchor':'middle' }, P.name); nm.dataset.p = i; $('chAxis').append(nm); });
+  $('chAxis').append(el('text', { x:xu(24), y:112, class:'it', 'text-anchor':'end' }, '06'));
   MODE.forEach((m, i) => { const b = document.createElement('button'); b.textContent = m.name; b.onclick = () => { M = i; drawCfg(); tick(); }; $('icModes').append(b); });
   FACS.forEach((f, i) => { const b = document.createElement('button'); b.textContent = f; b.onclick = () => { F = F === i ? null : i; drawCfg(); tick(); }; $('icFacs').append(b); });
-  function tick() { const i = Math.min(N - 1, Math.floor(u / 24 * N)), st = sim[i], P = PORA[st.p], x = xu(u), y = yv(st.soc), yt = yv(st.thr);
-    $('icSocL').setAttribute('d', socPath(i)); $('icNow').setAttribute('x1', x); $('icNow').setAttribute('x2', x); $('icNowT').setAttribute('x', Math.min(288, Math.max(26, x))); $('icNowC').setAttribute('cx', x); $('icNowC').setAttribute('cy', y);
-    $('icNowD').setAttribute('x1', x); $('icNowD').setAttribute('y1', yt); $('icNowD').setAttribute('y2', yt); $('icThrL').setAttribute('y1', yt); $('icThrL').setAttribute('y2', yt);
-    $('icLiq').setAttribute('y', y); $('icLiq').setAttribute('height', Y0 - y); $('icSoc').textContent = Math.round(st.soc) + '%';
-    const key = st.p + st.mode + st.thr; if (key === lastKey) return; lastKey = key;
-    document.querySelectorAll('#icAxis .pn').forEach(e => e.style.fill = +e.dataset.p === st.p ? '#fff' : '#77748c');
-    const thr = st.thr, live = { sun:'Słońce zasila dom i ładuje magazyn.', hold:'Prąd z dachu idzie do sieci, magazyn czeka.', full:'Magazyn pełny: słońce zasila dom, reszta idzie do sieci.',
+  const mix = (x, y, f) => 'rgb(' + x.map((v, z) => Math.round(v + (y[z] - v) * f)).join(',') + ')';
+  function setSpoke(id, on, rev, col) { const e = $(id); e.classList.toggle('on', !!on); e.classList.toggle('rev', !!rev); if (on) e.setAttribute('stroke', col); }
+  function tick() { const i = Math.min(N - 1, Math.floor(u / 24 * N)), st = sim[i], P = PORA[st.p], t = (u + 6) % 24, md = MODE[M], sn = md.sun, thr = st.thr, mode = st.mode;
+    // wykres
+    const x = xu(u); $('chSoc').setAttribute('d', socPath(i)); $('chNow').setAttribute('x1', x); $('chNow').setAttribute('x2', x); $('chNowC').setAttribute('cx', x); $('chNowC').setAttribute('cy', yv(st.soc));
+    // scenka: niebo i słońce
+    const f = (t - sn[0]) / (sn[1] - sn[0]), day = f > 0 && f < 1, lum = day ? Math.min(1, Math.sin(Math.PI * f) * 2.4) : 0;
+    $('icSky1').setAttribute('stop-color', mix([9, 11, 30], [22, 56, 110], lum)); $('icSky2').setAttribute('stop-color', mix([22, 17, 52], [46, 112, 150], lum));
+    const [sx, sy] = sunXY(f, sn[2]); $('icSun').setAttribute('cx', sx); $('icSun').setAttribute('cy', sy); $('icSun').setAttribute('r', sn[3]); $('icSun').setAttribute('opacity', day ? (cfg.bolt ? .35 : 1) : 0);
+    const th = t * Math.PI / 12; $('icDot').setAttribute('cx', 64 + 34 * Math.sin(th)); $('icDot').setAttribute('cy', 70 - 34 * Math.cos(th));
+    const mins = Math.floor(t * 6) * 10; $('icTime').textContent = String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+    const y = yb(st.soc); $('icLiq').setAttribute('y', y); $('icLiq').setAttribute('height', BT + BH - y); $('icEmpty').setAttribute('height', Math.max(0, y - BT)); $('icSoc').textContent = Math.round(st.soc) + '%';
+    const key = st.p + mode + thr; if (key === lastKey) return; lastKey = key;
+    $('icThr').style.transform = `translateY(${yb(thr)}px)`; $('icHatch').style.transform = `translateY(${yb(thr)}px)`; $('icThrL').setAttribute('stroke', COL[P.th]); $('icThrR').setAttribute('stroke', COL[P.th]); $('icThrT').textContent = 'próg ' + thr + '%';
+    document.querySelectorAll('#ic .arc').forEach(c => c.classList.toggle('on', +c.dataset.p === st.p)); $('icP').textContent = P.name + ' · ' + (P.cheap ? 'tanio' : 'drogo'); $('icP').style.fill = P.cheap ? '#8ff0d0' : '#ffb4b4';
+    document.querySelectorAll('#chAxis .pn').forEach(e => e.style.fill = +e.dataset.p === st.p ? '#fff' : '#77748c');
+    const pv = mode === 'sun' || mode === 'hold' || mode === 'full', gridIn = mode === 'grid' || mode === 'wait' || mode === 'floor';
+    setSpoke('sp-s', pv, false, YEL); setSpoke('sp-g', gridIn || mode === 'hold' || mode === 'full', !gridIn, gridIn ? BLU : YEL);
+    setSpoke('sp-b', mode === 'sun' || mode === 'grid' || mode === 'dis', mode !== 'dis', mode === 'dis' ? PNK : mode === 'sun' ? YEL : BLU); setSpoke('sp-h', true, false, pv ? YEL : mode === 'dis' ? PNK : BLU);
+    const live = { sun:'Słońce zasila dom i ładuje magazyn.', hold:'Prąd z dachu idzie do sieci, magazyn czeka.', full:'Magazyn pełny: słońce zasila dom, reszta idzie do sieci.',
       grid:`Magazyn jest poniżej progu ${thr}%, więc ładuje go tania sieć.`, dis: P.cheap ? `Magazyn jest ponad progiem ${thr}%, więc jeszcze zasila dom.` : `Dom bierze prąd z magazynu, bo sieć jest droga. Magazyn zejdzie najniżej do ${thr}%.`,
       wait: st.p === 1 && st.soc < thr - .3 ? `Magazyn jest poniżej celu ${thr}%, więc przestaje oddawać i czeka na słońce.` : `Magazyn stoi na progu ${thr}%. Dom bierze z taniej sieci.`,
-      floor:`Magazyn doszedł do progu ${thr}% i niżej nie zejdzie. Dom bierze z drogiej sieci.` }[st.mode];
-    $('icLive').innerHTML = `<span class="k">teraz · ${P.name}, ${P.cheap ? 'tani prąd' : 'drogi prąd'}</span>${live}`;
-    const note = cfg.note[P.th], why = P.th === 'f' ? FLOOR : MODE[M][P.th], nm = { h:'poziom trzymania', t:'cel popołudniowy', f:'dolny próg' }[P.th];
+      floor:`Magazyn doszedł do progu ${thr}% i niżej nie zejdzie. Dom bierze z drogiej sieci.` }[mode];
+    $('icLive').innerHTML = live;
+    const note = cfg.note[P.th], why = P.th === 'f' ? FLOOR : md[P.th], nm = { h:'poziom trzymania', t:'cel popołudniowy', f:'dolny próg' }[P.th];
     $('icWhy').innerHTML = `<span class="k">skąd ${nm} ${thr}%</span>${note ? `<span class="x">${note}</span>` : why}`; }
-  let prev = performance.now(), frozen = false; const DAY = 24;
+  let prev = performance.now(), frozen = false; const DAY = 22;
   function loop(now) { const dt = Math.min(.1, (now - prev) / 1000); prev = now; if (!reduce && !frozen) { u = (u + dt * 24 / DAY) % 24; tick(); } requestAnimationFrame(loop); }
-  $('ic').onclick = () => { frozen = !frozen; };
   const dbg = new URLSearchParams(location.search); if (dbg.has('k')) { M = +dbg.get('k'); F = dbg.has('f') ? +dbg.get('f') : null; u = +dbg.get('t'); frozen = true; }
   drawCfg(); tick(); requestAnimationFrame(loop);
 })();
