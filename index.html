@@ -33,6 +33,44 @@
   .pipe .you { border-color:rgba(255,77,141,.5); color:#ffc0d8; } .pipe .ext { border-color:rgba(126,227,255,.45); color:#bfefff; }
   .pipe i { color:var(--mute); font-style:normal; }
 
+  /* ilustrowana rama */
+  .ill { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (min-width: 760px) { .ill { grid-template-columns:repeat(4, 1fr); } }
+  .ic { margin:0; border-radius:20px; padding:10px 10px 12px; background:rgba(255,255,255,.045); border:1px solid var(--hair); }
+  .ic svg { width:100%; height:auto; display:block; border-radius:14px; background:rgba(0,0,0,.22); }
+  .ic h4 { margin:9px 0 3px; font-size:13.5px; display:flex; gap:7px; align-items:center; letter-spacing:-.01em; }
+  .ic h4 i { font-style:normal; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:800; background:linear-gradient(135deg, var(--batt), var(--batt2)); flex:0 0 auto; }
+  .ic p { margin:0; font-size:12px; color:var(--mute); line-height:1.32; }
+  .it { font-size:8.5px; fill:#b9b6c9; font-weight:650; } .it.big { font-size:11px; fill:#fff; font-weight:750; } .it.num { font-size:10px; fill:#fff; font-weight:800; }
+  .fl { stroke-width:3; stroke-linecap:round; stroke-dasharray:1 8; }
+  .i1liq, .grow { transform-box: fill-box; transform-origin: 50% 100%; }
+  .i1liq { animation: i1liq 8s ease-in-out infinite; }
+  @keyframes i1liq { 0% { transform:scaleY(.86); } 55%, 84% { transform:scaleY(.35); } 100% { transform:scaleY(.86); } }
+  .i1a { animation: dash .7s linear infinite, i1a 8s linear infinite; } .i1b { animation: dash .7s linear infinite, i1b 8s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset:-9; } }
+  @keyframes i1a { 0%, 53% { opacity:1; } 56%, 100% { opacity:.12; } }
+  @keyframes i1b { 0%, 53% { opacity:.12; } 56%, 84% { opacity:1; } 87%, 100% { opacity:.12; } }
+  .i2hand { transform-origin: 90px 56px; animation: spin 12s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+  .i3n { animation: i3n 9s var(--ease) infinite; } .i3o { animation: i3o 9s var(--ease) infinite; }
+  @keyframes i3n { 0%, 28% { transform:scaleY(.8); } 33%, 61% { transform:scaleY(.6); } 66%, 94% { transform:scaleY(.5); } 100% { transform:scaleY(.8); } }
+  @keyframes i3o { 0%, 28% { transform:scaleY(.9); } 33%, 94% { transform:scaleY(.8); } 100% { transform:scaleY(.9); } }
+  .m1 { animation: m1 9s linear infinite; } .m2 { animation: m2 9s linear infinite; } .m3 { animation: m3 9s linear infinite; } .m23 { animation: m23 9s linear infinite; }
+  @keyframes m1 { 0%, 28% { opacity:1; } 31%, 97% { opacity:0; } 100% { opacity:1; } }
+  @keyframes m2 { 0%, 30% { opacity:0; } 33%, 61% { opacity:1; } 64%, 100% { opacity:0; } }
+  @keyframes m3 { 0%, 63% { opacity:0; } 66%, 94% { opacity:1; } 97%, 100% { opacity:0; } }
+  @keyframes m23 { 0%, 30% { opacity:0; } 33%, 94% { opacity:1; } 97%, 100% { opacity:0; } }
+  .i4n { animation: i4n 9s var(--ease) infinite; } @keyframes i4n { 0%, 5% { transform:scaleY(.5); } 10%, 28% { transform:scaleY(.6); } 33%, 100% { transform:scaleY(.5); } }
+  .s1 { animation: s1 9s linear infinite; } .s2 { animation: s2 9s linear infinite; } .s3 { animation: s3 9s linear infinite; } .n1 { animation: n1 9s linear infinite; }
+  .ico.s1 { animation-name: s1i; } .ico.s2 { animation-name: s2i; } .ico.s3 { animation-name: s3i; }
+  @keyframes s1 { 0%, 5% { opacity:0; } 9%, 28% { opacity:1; } 32%, 100% { opacity:0; } }
+  @keyframes n1 { 0%, 5% { opacity:1; } 9%, 28% { opacity:0; } 32%, 100% { opacity:1; } }
+  @keyframes s2 { 0%, 38% { opacity:0; } 42%, 61% { opacity:1; } 65%, 100% { opacity:0; } }
+  @keyframes s3 { 0%, 71% { opacity:0; } 75%, 94% { opacity:1; } 98%, 100% { opacity:0; } }
+  @keyframes s1i { 0%, 3% { opacity:.3; } 7%, 28% { opacity:1; } 32%, 100% { opacity:.3; } }
+  @keyframes s2i { 0%, 36% { opacity:.3; } 40%, 61% { opacity:1; } 65%, 100% { opacity:.3; } }
+  @keyframes s3i { 0%, 69% { opacity:.3; } 73%, 94% { opacity:1; } 98%, 100% { opacity:.3; } }
+  @media (prefers-reduced-motion: reduce) { .s1, .s2, .s3, .m1, .n1 { opacity:1; } .m2, .m3, .m23 { opacity:0; } }
+
   /* PLAN (sticky) */
   .plan { position:sticky; top:8px; z-index:5; background:rgba(14,13,24,.86); padding:12px; box-shadow:0 22px 44px -22px #000; }
   .planhead { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
@@ -138,14 +176,82 @@
 <main>
   <div class="eyebrow">Magazyn energii · mapa algorytmu</div>
   <h1>Trzy progi,<br>cztery pory doby.</h1>
-  <div class="card">
-    <ol class="frame">
-      <li><span>Falownik zna jedną regułę: <b>nie rozładowuj baterii poniżej progu</b>. Reszta to decyzja, jak wysoko ten próg stoi.</span></li>
-      <li><span>Doba ma <b>cztery pory</b> o stałych godzinach, wyznaczone przez taryfę: noc, poranek, okno 13–15, wieczór.</span></li>
-      <li><span>W każdej porze obowiązuje jeden z <b>trzech progów</b>. Dwa z nich mają osobną wartość dla każdego trybu (Zima, Przejściowy, Lato), trzeci jest wspólny.</span></li>
-      <li><span><b>Czynniki zewnętrzne</b> niczego nie ustawiają same. Mogą tylko podnieść próg nocy, wstrzymać ładowanie ze słońca rano albo włączyć dobicie z sieci w oknie 13–15.</span></li>
-    </ol>
-    <div class="pipe"><span class="you">Twoje ustawienia</span><i>+</i><span class="ext">Czynniki zewnętrzne</span><i>→</i><span>Plan doby</span><i>→</i><span>Falownik</span></div>
+  <div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="iliq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6aa3"/><stop offset="1" stop-color="#8b4dff"/></linearGradient>
+      <pattern id="ihatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#000" fill-opacity=".3"/><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-opacity=".4" stroke-width="1.6"/></pattern>
+      <clipPath id="i1c"><rect x="20" y="10" width="44" height="94" rx="13"/></clipPath>
+    </defs></svg>
+    <div class="ill">
+      <figure class="ic">
+        <svg viewBox="0 0 180 112" role="img" aria-label="Bateria oddaje energię do domu, aż dojdzie do progu. Potem dom bierze z sieci.">
+          <rect x="34" y="5" width="16" height="7" rx="2.5" fill="#fff" opacity=".25"/>
+          <rect x="20" y="10" width="44" height="94" rx="13" fill="#000" opacity=".45"/>
+          <g clip-path="url(#i1c)"><rect class="i1liq" x="20" y="10" width="44" height="94" fill="url(#iliq)"/><rect x="20" y="71" width="44" height="33" fill="url(#ihatch)"/></g>
+          <rect x="20" y="10" width="44" height="94" rx="13" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+          <line x1="13" x2="72" y1="71" y2="71" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="76" y="74" class="it" style="fill:#fff">próg</text>
+          <line class="fl i1a" x1="68" y1="38" x2="128" y2="38" stroke="#ff4d8d"/>
+          <line class="fl i1b" x1="146" y1="80" x2="146" y2="56" stroke="#4aa8ff"/>
+          <g transform="translate(146,38)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="15" fill="#0b0b16"/><path d="M-8,0 L0,-8 L8,0 M-5.5,-2 V7 H5.5 V-2"/></g>
+          <g transform="translate(146,94)" fill="none" stroke="#4aa8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle r="13" fill="#0b0b16"/><path d="M-5,7 L0,-8 L5,7 M-3.5,2 H3.5 M-6,-3 H6"/></g>
+          <text x="112" y="98" class="it" text-anchor="end">sieć</text><text x="124" y="26" class="it" text-anchor="end">dom</text>
+        </svg>
+        <figcaption><h4><i>1</i>Jedna reguła</h4><p>Bateria oddaje tylko do progu. Niżej dom bierze z sieci.</p></figcaption>
+      </figure>
+      <figure class="ic">
+        <svg viewBox="0 0 180 112" role="img" aria-label="Zegar doby podzielony na cztery pory: noc i okno 13–15 z tanim prądem, poranek i wieczór z drogim.">
+          <g fill="none" stroke-width="11">
+            <circle cx="90" cy="56" r="32" stroke="#2bd4a4" stroke-dasharray="65.4 201.06" transform="rotate(240 90 56)"/>
+            <circle cx="90" cy="56" r="32" stroke="#ff5d5d" stroke-opacity=".8" stroke-dasharray="57 201.06" transform="rotate(0 90 56)"/>
+            <circle cx="90" cy="56" r="32" stroke="#2bd4a4" stroke-dasharray="15.2 201.06" transform="rotate(105 90 56)"/>
+            <circle cx="90" cy="56" r="32" stroke="#ff5d5d" stroke-opacity=".8" stroke-dasharray="57 201.06" transform="rotate(135 90 56)"/>
+          </g>
+          <g class="i2hand"><line x1="90" y1="56" x2="90" y2="19" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="90" cy="19" r="3.4" fill="#fff"/></g>
+          <circle cx="90" cy="56" r="3.5" fill="#fff"/>
+          <text x="117" y="10" class="it"><tspan style="fill:#fff">noc</tspan><tspan x="117" dy="9.5">22–06</tspan></text>
+          <text x="124" y="90" class="it"><tspan style="fill:#fff">poranek</tspan><tspan x="124" dy="9.5">06–13</tspan></text>
+          <text x="63" y="98" class="it" text-anchor="end"><tspan style="fill:#fff">okno</tspan><tspan x="63" dy="9.5">13–15</tspan></text>
+          <text x="42" y="46" class="it" text-anchor="end"><tspan style="fill:#fff">wieczór</tspan><tspan x="42" dy="9.5">15–22</tspan></text>
+        </svg>
+        <figcaption><h4><i>2</i>Cztery pory</h4><p>Stałe godziny taryfy: tanio, drogo, tanio, drogo.</p></figcaption>
+      </figure>
+      <figure class="ic">
+        <svg viewBox="0 0 180 112" role="img" aria-label="Słupki progów w czterech porach. Przy zmianie trybu zmieniają się tylko noc i okno, poranek i wieczór stoją.">
+          <text x="90" y="13" class="it big m1" text-anchor="middle">Zima</text><text x="90" y="13" class="it big m2" text-anchor="middle">Przejściowy</text><text x="90" y="13" class="it big m3" text-anchor="middle">Lato</text>
+          <line x1="16" x2="164" y1="98" y2="98" stroke="#fff" stroke-opacity=".2"/>
+          <rect class="grow i3n" x="22" y="36" width="36" height="62" rx="5" fill="url(#iliq)"/>
+          <rect x="64" y="79.4" width="30" height="18.6" rx="5" fill="#6f6a8a"/>
+          <rect class="grow i3o" x="100" y="36" width="20" height="62" rx="5" fill="url(#iliq)"/>
+          <rect x="126" y="79.4" width="30" height="18.6" rx="5" fill="#6f6a8a"/>
+          <text x="40" y="44" class="it num m1" text-anchor="middle">80</text><text x="40" y="56.5" class="it num m2" text-anchor="middle">60</text><text x="40" y="62.5" class="it num m3" text-anchor="middle">50</text>
+          <text x="110" y="38" class="it num m1" text-anchor="middle">90</text><text x="110" y="44" class="it num m23" text-anchor="middle">80</text>
+          <text x="79" y="75" class="it num" text-anchor="middle" style="fill:#b9b6c9">30</text><text x="141" y="75" class="it num" text-anchor="middle" style="fill:#b9b6c9">30</text>
+          <g stroke="#b9b6c9" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M76,60 v-3 a3,3 0 0 1 6,0 v3 M74.5,60 h9 v6 h-9 z"/><path d="M138,60 v-3 a3,3 0 0 1 6,0 v3 M136.5,60 h9 v6 h-9 z"/></g>
+          <text x="40" y="108" class="it" text-anchor="middle">noc</text><text x="79" y="108" class="it" text-anchor="middle">rano</text><text x="110" y="108" class="it" text-anchor="middle">okno</text><text x="141" y="108" class="it" text-anchor="middle">wieczór</text>
+        </svg>
+        <figcaption><h4><i>3</i>Trzy progi</h4><p>Noc i okno zmieniają się z trybem. Próg drogiej strefy jest jeden.</p></figcaption>
+      </figure>
+      <figure class="ic">
+        <svg viewBox="0 0 180 112" role="img" aria-label="Prognoza podnosi próg nocy, wysoka cena rano wstrzymuje ładowanie ze słońca, słaba prognoza włącza dobicie z sieci w oknie.">
+          <line x1="16" x2="164" y1="98" y2="98" stroke="#fff" stroke-opacity=".2"/>
+          <rect class="grow i4n" x="22" y="36" width="36" height="62" rx="5" fill="url(#iliq)"/>
+          <rect x="64" y="79.4" width="30" height="18.6" rx="5" fill="#6f6a8a"/>
+          <rect x="100" y="48.4" width="20" height="49.6" rx="5" fill="url(#iliq)"/><rect class="s3" x="98.5" y="46.9" width="23" height="52.6" rx="6" fill="none" stroke="#4aa8ff" stroke-width="2"/>
+          <rect x="126" y="79.4" width="30" height="18.6" rx="5" fill="#6f6a8a"/>
+          <g class="ico s1" transform="translate(40,17)"><path d="M-10,6 a5.5,5.5 0 0 1 1,-10.8 a7.5,7.5 0 0 1 14,1.6 a4.6,4.6 0 0 1 0,9.2 z" fill="#7ee3ff"/></g>
+          <g class="ico s2" transform="translate(79,17)"><circle r="9" fill="#ffc23d"/><text y="3.2" text-anchor="middle" style="font-size:9px;font-weight:800;fill:#3a2500">zł</text></g>
+          <g class="ico s3" transform="translate(110,17)"><path d="M-10,6 a5.5,5.5 0 0 1 1,-10.8 a7.5,7.5 0 0 1 14,1.6 a4.6,4.6 0 0 1 0,9.2 z" fill="#7ee3ff"/></g>
+          <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="s1" d="M40,28 v10 m-3.5,-3.5 l3.5,3.5 l3.5,-3.5"/><path class="s2" d="M79,29 v10 m-3.5,-3.5 l3.5,3.5 l3.5,-3.5"/><path class="s3" d="M110,28 v6 m-3.5,-3.5 l3.5,3.5 l3.5,-3.5"/></g>
+          <text x="40" y="63" class="it num n1" text-anchor="middle">50</text><text x="40" y="57" class="it num s1" text-anchor="middle">60</text>
+          <g class="s2" transform="translate(79,58)"><circle r="12" fill="#1a0f1f" stroke="#ff5d5d" stroke-width="1.6"/><circle r="4" fill="none" stroke="#ffc23d" stroke-width="1.6"/><path d="M0,-8 v-1.5 M0,8 v1.5 M-8,0 h-1.5 M8,0 h1.5" stroke="#ffc23d" stroke-width="1.6" stroke-linecap="round"/><line x1="-8" y1="8" x2="8" y2="-8" stroke="#ff5d5d" stroke-width="2.2" stroke-linecap="round"/></g>
+          <path class="s3" d="M112,56 l-7,11 h5 l-2.5,10 l8,-12.5 h-5 z" fill="#fff"/>
+          <text x="40" y="108" class="it" text-anchor="middle">noc</text><text x="79" y="108" class="it" text-anchor="middle">rano</text><text x="110" y="108" class="it" text-anchor="middle">okno</text><text x="141" y="108" class="it" text-anchor="middle">wieczór</text>
+        </svg>
+        <figcaption><h4><i>4</i>Świat z zewnątrz</h4><p>Prognoza i cena tylko popychają plan: wyższa noc, sprzedaż rano, dobicie w oknie.</p></figcaption>
+      </figure>
+    </div>
+    <div class="pipe" style="justify-content:center"><span class="you">Twoje ustawienia</span><i>+</i><span class="ext">Czynniki zewnętrzne</span><i>→</i><span>Plan doby</span><i>→</i><span>Falownik</span></div>
   </div>
 
   <section>
