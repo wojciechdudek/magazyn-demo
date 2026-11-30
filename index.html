@@ -247,20 +247,16 @@
           <g clip-path="url(#icSkyClip)"><path id="icArc" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1" stroke-dasharray="2 5"/><circle id="icSunH" r="32" fill="url(#icHalo)"/><circle id="icSun" r="10" fill="#ffd76a"/><circle id="icMoon" r="6" fill="#dfe6ff"/></g>
           <path d="M0,226 H360 V262 H0 Z" fill="#0b0a13"/><line x1="0" x2="360" y1="226" y2="226" stroke="#fff" stroke-opacity=".14"/>
 
-          <circle cx="96" cy="78" r="34" fill="#0a0a16" fill-opacity=".45"/>
+          <circle cx="64" cy="70" r="34" fill="#0a0a16" fill-opacity=".45"/>
           <g fill="none" stroke-width="12">
-            <circle class="arc" data-p="3" cx="96" cy="78" r="34" stroke="#2bd4a4" stroke-dasharray="69.4 213.63" transform="rotate(240 96 78)"/>
-            <circle class="arc" data-p="0" cx="96" cy="78" r="34" stroke="#ff5d5d" stroke-dasharray="60.5 213.63" transform="rotate(0 96 78)"/>
-            <circle class="arc" data-p="1" cx="96" cy="78" r="34" stroke="#2bd4a4" stroke-dasharray="16 213.63" transform="rotate(105 96 78)"/>
-            <circle class="arc" data-p="2" cx="96" cy="78" r="34" stroke="#ff5d5d" stroke-dasharray="60.5 213.63" transform="rotate(135 96 78)"/>
+            <circle class="arc" data-p="3" cx="64" cy="70" r="34" stroke="#2bd4a4" stroke-dasharray="69.4 213.63" transform="rotate(240 64 70)"/>
+            <circle class="arc" data-p="0" cx="64" cy="70" r="34" stroke="#ff5d5d" stroke-dasharray="60.5 213.63" transform="rotate(0 64 70)"/>
+            <circle class="arc" data-p="1" cx="64" cy="70" r="34" stroke="#2bd4a4" stroke-dasharray="16 213.63" transform="rotate(105 64 70)"/>
+            <circle class="arc" data-p="2" cx="64" cy="70" r="34" stroke="#ff5d5d" stroke-dasharray="60.5 213.63" transform="rotate(135 64 70)"/>
           </g>
-          <text x="72" y="40" class="it" text-anchor="end">22</text><text x="142" y="81" class="it">6</text><text x="85" y="127" class="it" text-anchor="middle">13</text><text x="63" y="115" class="it" text-anchor="end">15</text>
-          <text id="icTime" x="96" y="77" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff;font-variant-numeric:tabular-nums">06:00</text>
-          <text id="icP" x="96" y="89" class="it w" text-anchor="middle" style="font-weight:750;font-size:8px"></text>
-          <text class="tl" id="icT3" data-p="3" x="124" y="22"><tspan class="tv"></tspan><tspan class="tn" x="124" dy="9">noc</tspan></text>
-          <text class="tl" id="icT0" data-p="0" x="134" y="118"><tspan class="tv"></tspan><tspan class="tn" x="134" dy="9">poranek</tspan></text>
-          <text class="tl" id="icT1" data-p="1" x="64" y="138" text-anchor="end"><tspan class="tv"></tspan><tspan class="tn" x="64" dy="9">okno</tspan></text>
-          <text class="tl" id="icT2" data-p="2" x="43" y="68" text-anchor="end"><tspan class="tv"></tspan><tspan class="tn" x="43" dy="9">wieczór</tspan></text>
+          <text x="40" y="32" class="it" text-anchor="end">22</text><text x="110" y="73" class="it">6</text><text x="53" y="119" class="it" text-anchor="middle">13</text><text x="31" y="107" class="it" text-anchor="end">15</text>
+          <text id="icTime" x="64" y="69" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff;font-variant-numeric:tabular-nums">06:00</text>
+          <text id="icP" x="64" y="81" class="it w" text-anchor="middle" style="font-weight:750;font-size:8px"></text>
           <circle id="icDot" r="5.5" fill="#fff" stroke="#0b0b16" stroke-width="2.2"/>
 
           <g fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"><path d="M22,226 V241 H170 V212"/><path d="M130,196 H160"/><path d="M233,146 C212,147 180,151 170,179"/><path d="M180,196 H232"/></g>
@@ -548,10 +544,9 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
   MODE.forEach((m, i) => { const b = document.createElement('button'); b.textContent = m.name; b.onclick = () => { M = i; drawCfg(); }; $('icModes').append(b); });
   FACS.forEach((f, i) => { const b = document.createElement('button'); b.textContent = f.toLowerCase(); b.onclick = () => { F = F === i ? null : i; drawCfg(); }; $('icFacs').append(b); });
   for (let q = 0; q < 30; q++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', q * 97 % 360); c.setAttribute('cy', q * 53 % 190 + 5); c.setAttribute('r', q % 3 ? .7 : 1.1); c.setAttribute('fill', '#fff'); c.setAttribute('opacity', .25 + (q % 5) * .15); $('icStars').append(c); }
-  const sunXY = (f, A) => [265 - 89 * Math.cos(Math.PI * f), 226 - A * Math.sin(Math.PI * f)];
+  const sunXY = (f, A) => [248 - 106 * Math.cos(Math.PI * f), 226 - A * Math.sin(Math.PI * f)];
   MODE[0].sun[2] = 128; MODE[1].sun[2] = 152; MODE[2].sun[2] = 174;
   function drawCfg() { const s = cur();
-    s.v.forEach((v, i) => { const e = $('icT' + i), tv = e.firstElementChild, txt = v + '%'; if (tv.textContent && tv.textContent !== txt) { e.classList.remove('bump2'); void e.getBBox(); e.classList.add('bump2'); } tv.textContent = txt; e.style.fill = i === s.mod ? '#7ee3ff' : COL[PORA[i].th]; });
     document.querySelectorAll('#icModes button').forEach((b, i) => b.classList.toggle('on', i === M)); document.querySelectorAll('#icFacs button').forEach((b, i) => b.classList.toggle('on', i === F));
     $('icWhy').innerHTML = s.why; const A = MODE[M].sun[2]; let d = ''; for (let q = 0; q <= 24; q++) { const [x, y] = sunXY(q / 24, A); d += (q ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } $('icArc').setAttribute('d', d); lastV = ''; }
   const SKY = [[0, [7, 9, 26], [20, 15, 50]], [.5, [10, 13, 40], [34, 22, 70]], [1, [34, 36, 96], [160, 76, 112]]], DAYSKY = [[20, 54, 110], [44, 116, 156]];
@@ -575,13 +570,13 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
     const g = ((t - sn[1] + 24) % 24) / (24 - (sn[1] - sn[0])), [mx, my] = sunXY(g, 120); $('icMoon').setAttribute('cx', mx); $('icMoon').setAttribute('cy', my); $('icMoon').setAttribute('opacity', day ? 0 : .9);
     $('icStars').setAttribute('opacity', day ? 0 : (1 - tw).toFixed(2)); $('icPV').setAttribute('opacity', (el * sn[4] * (s.bolt ? .15 : .85)).toFixed(2));
     $('icWin').setAttribute('opacity', t >= 15 && t < 22 ? 1 : t >= 6 && t < 8 ? .85 : t >= 22 || t < 6 ? .2 : .4);
-    const th = t * Math.PI / 12; $('icDot').setAttribute('cx', 96 + 34 * Math.sin(th)); $('icDot').setAttribute('cy', 78 - 34 * Math.cos(th));
+    const th = t * Math.PI / 12; $('icDot').setAttribute('cx', 64 + 34 * Math.sin(th)); $('icDot').setAttribute('cy', 70 - 34 * Math.cos(th));
     const mins = Math.floor(t * 6) * 10; $('icTime').textContent = String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
     const y = yb(soc); $('icLiq').setAttribute('y', y); $('icLiq').setAttribute('height', BT + BH - y); $('icEmpty').setAttribute('height', Math.max(0, y - BT)); $('icSoc').textContent = Math.round(soc) + '%';
     const sig = p + ':' + thr; if (sig !== lastV) { lastV = sig; $('icThr').style.transform = `translateY(${yb(thr)}px)`; $('icHatch').style.transform = `translateY(${yb(thr)}px)`;
       $('icThrL').setAttribute('stroke', COL[P.th]); $('icThrR').setAttribute('stroke', COL[P.th]); $('icThrT').textContent = 'próg ' + thr + '%'; }
     if (p !== lastP) { lastP = p; document.querySelectorAll('#ic .arc').forEach(c => c.classList.toggle('on', +c.dataset.p === p));
-      $('icP').textContent = P.name + ' · ' + (cheap ? 'tanio' : 'drogo'); $('icP').style.fill = cheap ? '#8ff0d0' : '#ffb4b4'; document.querySelectorAll('#ic .tl').forEach(e => e.classList.toggle('on', +e.dataset.p === p)); }
+      $('icP').textContent = P.name + ' · ' + (cheap ? 'tanio' : 'drogo'); $('icP').style.fill = cheap ? '#8ff0d0' : '#ffb4b4'; }
     // kable: do falownika (naprzód) albo od falownika (wstecz)
     const pv = mode === 'sun' || mode === 'hold' || mode === 'full', gridIn = mode === 'grid' || mode === 'wait' || mode === 'floor';
     setSpoke('sp-s', pv, false, YEL); setSpoke('sp-g', gridIn || mode === 'hold' || mode === 'full', !gridIn, gridIn ? BLU : YEL);
