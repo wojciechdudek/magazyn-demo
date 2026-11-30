@@ -119,7 +119,14 @@
   .pills button { border:1px solid var(--hair); background:rgba(255,255,255,.04); color:#cfcce0; font:inherit; font-size:12px; font-weight:600; padding:5px 11px; border-radius:999px; cursor:pointer; transition: all .3s var(--ease); }
   .pills button.on { color:#dff6ff; border-color:rgba(126,227,255,.7); background:rgba(126,227,255,.14); }
   .ic .say2 { margin:10px 2px 10px; min-height:1.4em; }
-  .why2 { min-height:5.6em; }
+  .thr3 { display:grid; gap:2px; margin-top:12px; }
+  .t3 { display:grid; grid-template-columns:58px 1fr; gap:10px; align-items:start; padding:8px 8px 8px 10px; border-left:3px solid currentColor; border-radius:0 12px 12px 0; transition: background .4s; }
+  .t3.on { background:rgba(255,255,255,.08); }
+  .t3 > b { font-size:24px; letter-spacing:-.03em; line-height:1.05; font-variant-numeric:tabular-nums; }
+  .t3 strong { font-size:13.5px; color:#fff; } .t3 small { font-size:11px; color:var(--mute); margin-left:6px; }
+  .t3 p { margin:2px 0 0; font-size:12px; line-height:1.32; color:#cfcce0; } .t3 p.x { color:#9fe6ff; }
+  .auto { margin:10px 2px 0; font-size:11.5px; color:var(--mute); } .auto b { color:#d9d6e8; }
+  .ic .say2 { min-height:2.7em; }
 
   /* PLAN (sticky) */
   .plan { position:sticky; top:8px; z-index:5; background:rgba(14,13,24,.86); padding:12px; box-shadow:0 22px 44px -22px #000; }
@@ -267,6 +274,7 @@
           <rect x="100" y="164" width="30" height="62" rx="7" fill="#14131f" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
           <rect x="104" y="170" width="22" height="51" rx="5" fill="#07070d"/>
           <g clip-path="url(#icc)"><rect id="icLiq" x="104" y="170" width="22" height="51" fill="url(#iliq)"/><g id="icHatch" class="thr"><rect x="104" y="0" width="22" height="60" fill="url(#ihatch)"/></g><rect id="icEmpty" x="104" y="170" width="22" height="0" fill="#07070d"/></g>
+          <g id="icTicks" stroke-width="2.6" stroke-linecap="round"><line class="thr" id="tk-h" x1="131" x2="138" y1="0" y2="0" stroke="#b48cff"/><line class="thr" id="tk-t" x1="131" x2="138" y1="0" y2="0" stroke="#ff7fae"/><line class="thr" id="tk-f" x1="131" x2="138" y1="0" y2="0" stroke="#e9e7f5"/></g>
           <text id="icSoc" x="115" y="159" class="it num" text-anchor="middle" style="font-size:11px">80%</text>
           <g id="icThr" class="thr"><line id="icThrL" x1="94" x2="136" y1="0" y2="0" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
             <rect id="icThrR" x="46" y="-8.5" width="46" height="17" rx="8.5" fill="#14101f" stroke="#fff" stroke-opacity=".7"/><text id="icThrT" x="69" y="3" class="it w" text-anchor="middle" style="font-weight:800;font-size:8.5px"></text></g>
@@ -286,7 +294,8 @@
         </div>
         <p class="say2" id="icLive"></p>
         <div class="pills" id="icFacs"><span>z zewnątrz</span></div>
-        <p class="why2" id="icWhy"></p>
+        <div class="thr3" id="icThr3"></div>
+        <p class="auto" id="icAuto"></p>
       </figure>
     </div>
     <div class="pipe" style="justify-content:center"><span class="you">Twoje ustawienia</span><i>+</i><span class="ext">Czynniki zewnętrzne</span><i>→</i><span>Plan doby</span><i>→</i><span>Falownik</span></div>
@@ -527,19 +536,19 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
   const pora = (h) => h >= 6 && h < 13 ? 0 : h >= 13 && h < 15 ? 1 : h >= 15 && h < 22 ? 2 : 3;
   // sun: wschód, zachód, wysokość łuku, promień, siła, okno produkcji, tempo ładowania
   const MODE = [
-    { name:'Zima', sub:'poniżej 1,2×', v:[30, 90, 30, 80], sun:[7.7, 15.6, 46, 7, .3], prod:null, rate:0,
-      why:'<b>Zima.</b> Dzień jest krótki i dach prawie nic nie daje, więc magazyn napełnia tania sieć: 80% na noc i 90% przed drogim wieczorem.' },
-    { name:'Przejściowy', sub:'1,2–3,0×', v:[30, 80, 30, 60], sun:[6.4, 17.6, 84, 10, .6], prod:[9, 15.5], rate:5,
-      why:'<b>Przejściowy.</b> Część dnia pokrywa słońce, więc noc trzyma tylko 60% i zostawia miejsce na darmową energię z dachu.' },
-    { name:'Lato', sub:'powyżej 3,0×', v:[30, 80, 30, 50], sun:[4.7, 20.6, 118, 13, 1], prod:[7, 18.5], rate:12,
-      why:'<b>Lato.</b> Dzień jest długi i dach sam napełnia magazyn. Noc trzyma 50%, czyli tylko zapas na poranek.' } ];
+    { name:'Zima', sub:'poniżej 1,2×', v:[30, 90, 30, 80], sun:[7.7, 15.6, 128, 7, .3], prod:null, rate:0,
+      h:'Dach prawie nic nie da, więc cały poranek musi obsłużyć tani prąd z nocy.', t:'Wieczór jest długi i drogi. Sieć dobija prawie do pełna.' },
+    { name:'Przejściowy', sub:'1,2–3,0×', v:[30, 80, 30, 60], sun:[6.4, 17.6, 152, 10, .6], prod:[9, 15.5], rate:5,
+      h:'Część poranka pokryje słońce. Zostaje miejsce na darmową energię z dachu.', t:'Zwykle doładuje słońce. Sieć pomaga tylko przy słabej prognozie.' },
+    { name:'Lato', sub:'powyżej 3,0×', v:[30, 80, 30, 50], sun:[4.7, 20.6, 174, 13, 1], prod:[7, 18.5], rate:12,
+      h:'Dach szybko napełni magazyn, więc nocą wystarczy zapas na sam poranek.', t:'Ładuje słońce. Próg pilnuje, żeby magazyn nie oddał energii przed wieczorem.' } ];
   const FACS = ['Jutro pochmurno', 'Dziś pochmurno', 'Rano drogi skup', '14 dni bez pełna'];
   let M = 0, F = null, t = 5.4, soc = 80, lastP = -1, lastLive = '', lastV = '';
-  function cur() { const s = { v:MODE[M].v.slice(), mod:-1, why:MODE[M].why + `<em>Tryb wybiera się sam z bilansu 7 dni (słońce ÷ zużycie): tu ${MODE[M].sub}. Próg 30% w drogich porach to stały zapas na zanik prądu.</em>` }, X = (a, b) => `<span class="x">${a}</span> ${b}`;
-    if (F === 0) { s.mod = 3; if (M === 0) s.why = X('Jutro pochmurno.', 'Zimą nic to nie zmienia: noc i tak trzyma 80%.'); else { s.v[3] = Math.max(MODE[M - 1].v[3], s.v[3]); s.why = X('Jutro pochmurno.', `Noc trzyma <b>${s.v[3]}%</b> zamiast ${MODE[M].v[3]}%, bo jutro dach nie doładuje magazynu.`); } }
-    if (F === 1) { s.mod = 1; s.bolt = 1; s.why = M === 0 ? X('Dziś pochmurno.', 'Zimą sieć i tak dobija w oknie 13–15, więc nic się nie zmienia.') : X('Dziś pochmurno.', 'Progi bez zmian, ale słońce nie doładuje magazynu, więc w oknie 13–15 dobija go sieć.'); }
-    if (F === 2) { s.mod = 0; if (M === 2) { s.hold = 1; s.why = X('Rano drogi skup.', 'Progi bez zmian, ale do 11:00 prąd z dachu idzie do sieci po dobrej cenie. Magazyn ładuje się później.'); } else s.why = X('Rano drogi skup.', `W trybie ${MODE[M].name} ta reguła jest wyłączona, więc nic się nie zmienia.`); }
-    if (F === 3) { s.mod = 3; s.v[3] = 100; s.why = X('14 dni bez pełnego ładowania.', 'Tej nocy magazyn ładuje do <b>100%</b>, żeby wyrównać ogniwa. W każdym trybie.'); }
+  function cur() { const s = { v:MODE[M].v.slice(), note:{} };
+    if (F === 0) { if (M === 0) s.note.h = 'Jutro pochmurno: zimą bez zmian, noc i tak trzyma 80%.'; else { s.v[3] = Math.max(MODE[M - 1].v[3], s.v[3]); s.note.h = `Jutro pochmurno: w górę z ${MODE[M].v[3]}%, bo dach jutro nie doładuje.`; } }
+    if (F === 1) { s.bolt = 1; s.note.t = M === 0 ? 'Dziś pochmurno: zimą sieć i tak dobija w oknie.' : 'Dziś pochmurno: próg ten sam, ale zamiast słońca dobija sieć.'; }
+    if (F === 2) { if (M === 2) { s.hold = 1; s.note.f = 'Rano drogi skup: próg ten sam, ale do 11:00 prąd z dachu idzie do sieci, nie do magazynu.'; } else s.note.f = `Rano drogi skup: w trybie ${MODE[M].name} ta reguła jest wyłączona.`; }
+    if (F === 3) { s.v[3] = 100; s.note.h = '14 dni bez pełna: tej nocy do 100%, żeby wyrównać ogniwa.'; }
     return s; }
   MODE.forEach((m, i) => { const b = document.createElement('button'); b.textContent = m.name; b.onclick = () => { M = i; drawCfg(); }; $('icModes').append(b); });
   FACS.forEach((f, i) => { const b = document.createElement('button'); b.textContent = f.toLowerCase(); b.onclick = () => { F = F === i ? null : i; drawCfg(); }; $('icFacs').append(b); });
@@ -548,7 +557,10 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
   MODE[0].sun[2] = 128; MODE[1].sun[2] = 152; MODE[2].sun[2] = 174;
   function drawCfg() { const s = cur();
     document.querySelectorAll('#icModes button').forEach((b, i) => b.classList.toggle('on', i === M)); document.querySelectorAll('#icFacs button').forEach((b, i) => b.classList.toggle('on', i === F));
-    $('icWhy').innerHTML = s.why; const A = MODE[M].sun[2]; let d = ''; for (let q = 0; q <= 24; q++) { const [x, y] = sunXY(q / 24, A); d += (q ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } $('icArc').setAttribute('d', d); lastV = ''; }
+    const rows = [['h', 'Poziom trzymania', 'noc 22–06 · tani prąd', s.v[3], MODE[M].h], ['t', 'Cel popołudniowy', 'okno 13–15 · tani prąd', s.v[1], MODE[M].t], ['f', 'Dolny próg', 'poranek i wieczór · drogi prąd', s.v[0], 'Zapas na zanik prądu. Taki sam w każdym trybie.']];
+    $('icThr3').innerHTML = rows.map(r => `<div class="t3 th-${r[0]}" data-th="${r[0]}"><b>${r[3]}%</b><div><strong>${r[1]}</strong><small>${r[2]}</small><p class="${s.note[r[0]] ? 'x' : ''}">${s.note[r[0]] || r[4]}</p></div></div>`).join('');
+    $('tk-h').style.transform = `translateY(${yb(s.v[3])}px)`; $('tk-t').style.transform = `translateY(${yb(s.v[1])}px)`; $('tk-f').style.transform = `translateY(${yb(s.v[0])}px)`;
+    $('icAuto').innerHTML = `Tryb wybiera się sam: słońce ÷ zużycie z 7 dni, tu <b>${MODE[M].sub}</b>.`; lastP = -1; const A = MODE[M].sun[2]; let d = ''; for (let q = 0; q <= 24; q++) { const [x, y] = sunXY(q / 24, A); d += (q ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } $('icArc').setAttribute('d', d); lastV = ''; }
   const SKY = [[0, [7, 9, 26], [20, 15, 50]], [.5, [10, 13, 40], [34, 22, 70]], [1, [34, 36, 96], [160, 76, 112]]], DAYSKY = [[20, 54, 110], [44, 116, 156]];
   const mix = (x, y, f) => 'rgb(' + x.map((v, z) => Math.round(v + (y[z] - v) * f)).join(',') + ')';
   function setSpoke(id, on, rev, col) { const e = $(id); e.classList.toggle('on', !!on); e.classList.toggle('rev', !!rev); if (on) e.setAttribute('stroke', col); }
@@ -576,7 +588,7 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
     const sig = p + ':' + thr; if (sig !== lastV) { lastV = sig; $('icThr').style.transform = `translateY(${yb(thr)}px)`; $('icHatch').style.transform = `translateY(${yb(thr)}px)`;
       $('icThrL').setAttribute('stroke', COL[P.th]); $('icThrR').setAttribute('stroke', COL[P.th]); $('icThrT').textContent = 'próg ' + thr + '%'; }
     if (p !== lastP) { lastP = p; document.querySelectorAll('#ic .arc').forEach(c => c.classList.toggle('on', +c.dataset.p === p));
-      $('icP').textContent = P.name + ' · ' + (cheap ? 'tanio' : 'drogo'); $('icP').style.fill = cheap ? '#8ff0d0' : '#ffb4b4'; }
+      $('icP').textContent = P.name + ' · ' + (cheap ? 'tanio' : 'drogo'); $('icP').style.fill = cheap ? '#8ff0d0' : '#ffb4b4'; document.querySelectorAll('#icThr3 .t3').forEach(d => d.classList.toggle('on', d.dataset.th === P.th)); }
     // kable: do falownika (naprzód) albo od falownika (wstecz)
     const pv = mode === 'sun' || mode === 'hold' || mode === 'full', gridIn = mode === 'grid' || mode === 'wait' || mode === 'floor';
     setSpoke('sp-s', pv, false, YEL); setSpoke('sp-g', gridIn || mode === 'hold' || mode === 'full', !gridIn, gridIn ? BLU : YEL);
