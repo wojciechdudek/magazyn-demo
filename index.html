@@ -2,253 +2,505 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Magazyn energii – jak działają progi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070d">
+<title>Doba magazynu energii</title>
 <style>
-  :root { --bg:#111; --card:#1c1c1c; --line:#333; --text:#e8e8e8; --muted:#9a9a9a;
-          --batt:#e0528a; --grid:#4a90e2; --sun:#e6a117; --bad:#ff6b5e; --ok:#3fb27f; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 12px; }
-  h1 { font-size: 18px; margin: 4px 0 10px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:12px; }
-  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
-  .tabs button { flex:1 1 auto; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:#262626; color:var(--text); font:inherit; cursor:pointer; }
-  .tabs button.on { background:var(--batt); border-color:var(--batt); font-weight:600; }
-  svg { width:100%; height:auto; display:block; }
-  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; color:var(--muted); font-size:13px; margin-top:6px; }
-  .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:5px; }
-  .now { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
-  .now .t { font-size:26px; font-weight:700; font-variant-numeric: tabular-nums; }
-  .now .soc { font-size:20px; color:var(--batt); font-weight:600; font-variant-numeric: tabular-nums; }
-  .pill { padding:3px 10px; border-radius:999px; font-size:13px; font-weight:600; }
-  .pill.cheap { background:#24402f; color:#8fe0b3; } .pill.exp { background:#4a2a26; color:#ffb0a6; }
-  #why { margin:8px 0 0; min-height:3.9em; }
-  #why b { color:#fff; } #why .bad { color:var(--bad); font-weight:600; }
-  .ctrl { display:flex; align-items:center; gap:10px; margin-top:8px; }
-  .ctrl button { width:44px; height:38px; border-radius:10px; border:1px solid var(--line); background:#262626; color:var(--text); font-size:16px; cursor:pointer; }
-  input[type=range] { width:100%; accent-color: var(--batt); }
-  .row { display:grid; grid-template-columns: 1fr 52px; gap:4px 10px; align-items:center; margin-top:10px; }
-  .row label { grid-column:1 / -1; color:var(--muted); font-size:13px; }
-  .row output { text-align:right; font-weight:600; font-variant-numeric: tabular-nums; }
-  .sum { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; text-align:center; }
-  .sum div { background:#242424; border-radius:10px; padding:8px 4px; }
-  .sum b { display:block; font-size:19px; font-variant-numeric: tabular-nums; } .sum span { font-size:12px; color:var(--muted); }
-  .flow line { stroke:#3a3a3a; stroke-width:3; }
-  .flow line.on { stroke-dasharray:7 7; animation: dash .7s linear infinite; }
-  .flow line.sun.on { stroke:var(--sun);} .flow line.grid.on { stroke:var(--grid);} .flow line.batt.on { stroke:var(--batt);}
-  @keyframes dash { to { stroke-dashoffset:-14; } }
-  .flow text { fill:var(--text); font-size:13px; text-anchor:middle; }
-  .flow circle { fill:#222; stroke-width:2.5; }
-  .seg { display:flex; gap:6px; margin-top:10px; }
-  .seg button { flex:1; padding:7px; border-radius:10px; border:1px solid var(--line); background:#262626; color:var(--text); font:inherit; cursor:pointer; }
-  .seg button.on { background:#3a3a3a; border-color:#666; font-weight:600; }
-  @media (min-width: 640px) { .two { display:grid; grid-template-columns: 1fr 1fr; gap:12px; } .two .card { margin-bottom:12px; } }
+  :root {
+    --bg:#07070d; --ink:#f4f3f8; --mute:#9b98ad; --hair:rgba(255,255,255,.09); --glass:rgba(255,255,255,.045);
+    --batt:#ff4d8d; --batt2:#9b5cff; --grid:#4aa8ff; --sun:#ffc23d; --home:#e9e7f5; --heat:#ff8a3d;
+    --ok:#3ddc97; --bad:#ff5d5d; --cheap:#2bd4a4;
+    --r:26px; --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { background:var(--bg); }
+  body { margin:0; color:var(--ink); font:15px/1.45 "SF Pro Text", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  .aurora { position:fixed; inset:-20%; z-index:-1; pointer-events:none; filter:blur(70px); opacity:.55;
+    background:
+      radial-gradient(38% 30% at 18% 12%, #ff4d8d55, transparent 70%),
+      radial-gradient(34% 30% at 86% 20%, #6a5cff55, transparent 70%),
+      radial-gradient(40% 34% at 60% 92%, #19c7c744, transparent 70%);
+    animation: drift 24s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate3d(3%, -4%, 0) rotate(8deg) scale(1.08); } }
+  main { max-width: 1080px; margin:0 auto; padding: 18px 14px 60px; }
+  header { padding: 8px 4px 14px; }
+  .eyebrow { font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--mute); font-weight:600; }
+  h1 { margin:6px 0 4px; font-size: clamp(30px, 8vw, 54px); line-height:1.02; letter-spacing:-.035em; font-weight:750;
+       background: linear-gradient(100deg, #fff 10%, #ffb3d0 45%, #b79bff 75%, #7fd8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { color:var(--mute); margin:0; max-width:56ch; }
+  .card { background:var(--glass); border:1px solid var(--hair); border-radius:var(--r); padding:16px;
+          backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+          box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 30px 60px -40px #000; }
+  .grid { display:grid; gap:14px; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1.02fr 1fr; align-items:start; } .span2 { grid-column: 1 / -1; } }
+  .chips { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px; }
+  @media (min-width: 720px) { .chips { grid-template-columns: repeat(4, 1fr); } }
+  .chip { padding:11px 12px; border-radius:999px; border:1px solid var(--hair); background:rgba(255,255,255,.05);
+          color:var(--ink); font:inherit; font-weight:600; cursor:pointer; transition: transform .25s var(--ease), background .25s, border-color .25s; }
+  .chip:active { transform: scale(.95); }
+  .chip.on { background: linear-gradient(120deg, var(--batt), var(--batt2)); border-color: transparent; box-shadow: 0 8px 26px -10px var(--batt); }
+  .chip small { font-weight:500; opacity:.75; margin-left:4px; }
+  .segs { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .seg { display:inline-flex; padding:3px; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid var(--hair); }
+  .seg button { padding:7px 13px; border-radius:999px; border:0; background:transparent; color:var(--mute); font:inherit; font-weight:600; font-size:13px; cursor:pointer; transition: all .25s var(--ease); }
+  .seg button.on { background:rgba(255,255,255,.14); color:var(--ink); }
+
+  /* scene */
+  .scene { position:relative; padding:0; overflow:hidden; background: linear-gradient(180deg, var(--sky1,#0b0f2a), var(--sky2,#161038)); }
+  .scene svg { display:block; width:100%; height:auto; }
+  .hud { position:absolute; left:16px; top:14px; right:16px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; }
+  .clock { font-size: 40px; font-weight:750; letter-spacing:-.04em; font-variant-numeric:tabular-nums; line-height:1; }
+  .phase { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.72); font-weight:650; margin-top:6px; }
+  .tag { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; font-size:12px; font-weight:700; backdrop-filter: blur(10px); }
+  .tag.cheap { background:rgba(43,212,164,.16); color:#8ff0d0; border:1px solid rgba(43,212,164,.35); }
+  .tag.exp { background:rgba(255,93,93,.16); color:#ffb4b4; border:1px solid rgba(255,93,93,.35); }
+  .price { text-align:right; font-size:12px; color:rgba(255,255,255,.75); margin-top:6px; font-variant-numeric:tabular-nums; }
+  .flow { fill:none; stroke:rgba(255,255,255,.10); stroke-width:2; stroke-linecap:round; transition: stroke .4s; }
+  .flow.on { stroke:rgba(255,255,255,.26); }
+  .flow.blocked { stroke:rgba(255,93,93,.75); stroke-dasharray:3 7; }
+  .node circle { fill:rgba(10,10,20,.55); stroke-width:2; }
+  .node text { fill:#fff; font-size:11.5px; font-weight:650; text-anchor:middle; letter-spacing:.02em; }
+  .node .kw { fill:rgba(255,255,255,.72); font-weight:550; font-variant-numeric:tabular-nums; }
+  .node path, .node line { fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  #liquid { transition: transform .28s linear; }
+  #floorZone, #floorMark { transition: transform .8s cubic-bezier(.3,1.5,.4,1); }
+  .wave { animation: wave 3.2s linear infinite; } .wave.b { animation-duration: 5.1s; animation-direction: reverse; }
+  @keyframes wave { to { transform: translateX(-112px); } }
+  #socText { font-size:34px; font-weight:780; fill:#fff; text-anchor:middle; letter-spacing:-.03em; font-variant-numeric:tabular-nums; paint-order:stroke; stroke:rgba(20,6,30,.45); stroke-width:5px; }
+  #floorLabel { font-size:9.5px; font-weight:750; fill:#fff; letter-spacing:.03em; }
+  .lock { opacity:0; transition: opacity .4s; } .lock.on { opacity:1; }
+  .star { fill:#fff; }
+
+  /* narration */
+  .say h2 { margin:2px 0 6px; font-size:19px; letter-spacing:-.02em; line-height:1.25; }
+  .say p { margin:0; color:#cfcce0; min-height:4.4em; }
+  .say .bad { color:var(--bad); }
+  .rules { display:grid; gap:8px; margin-top:14px; }
+  .rule { display:grid; grid-template-columns: 12px 1fr; gap:11px; align-items:start; padding:10px 12px; border-radius:16px; border:1px solid transparent; background:rgba(255,255,255,.03); transition: all .35s var(--ease); }
+  .rule i { width:10px; height:10px; border-radius:50%; margin-top:5px; background:#4a4860; transition: all .35s; }
+  .rule b { display:block; font-size:13.5px; letter-spacing:-.005em; } .rule span { display:block; font-size:12.5px; color:var(--mute); }
+  .rule.act { background:rgba(255,77,141,.10); border-color:rgba(255,77,141,.35); }
+  .rule.act i { background:var(--batt); box-shadow:0 0 0 4px rgba(255,77,141,.2), 0 0 14px var(--batt); }
+  .rule.warn { background:rgba(255,93,93,.10); border-color:rgba(255,93,93,.4); } .rule.warn i { background:var(--bad); box-shadow:0 0 14px var(--bad); }
+  .rule.off { opacity:.5; }
+
+  /* timeline */
+  .tl svg { width:100%; height:auto; display:block; touch-action:none; cursor:ew-resize; }
+  .tl text { fill:var(--mute); font-size:11px; font-variant-numeric:tabular-nums; }
+  .transport { display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .play { width:46px; height:46px; border-radius:50%; border:0; cursor:pointer; color:#fff; font-size:15px; flex:0 0 auto;
+          background: linear-gradient(135deg, var(--batt), var(--batt2)); box-shadow: 0 10px 26px -10px var(--batt); transition: transform .2s var(--ease); }
+  .play:active { transform: scale(.92); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--mute); }
+  .legend i { display:inline-block; width:16px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+
+  /* stats */
+  .stats { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
+  @media (min-width: 620px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { padding:14px; border-radius:20px; background:rgba(255,255,255,.04); border:1px solid var(--hair); }
+  .stat b { display:block; font-size:28px; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .stat b small { font-size:13px; font-weight:600; color:var(--mute); margin-left:3px; letter-spacing:0; }
+  .stat span { font-size:12px; color:var(--mute); }
+  .stat em { display:block; font-style:normal; font-size:12px; color:#cfcce0; margin-top:2px; font-variant-numeric:tabular-nums; }
+
+  /* controls */
+  .ctl { display:grid; gap:14px; }
+  @media (min-width: 720px) { .ctl { grid-template-columns: 1fr 1fr; gap:14px 28px; } }
+  .sl label { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:var(--mute); margin-bottom:8px; }
+  .sl output { color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:6px; background:rgba(255,255,255,.12); outline:none; margin:8px 0; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:24px; height:24px; border-radius:50%; background:#fff; border:0; box-shadow:0 0 0 5px rgba(255,77,141,.35), 0 6px 14px -4px #000; cursor:pointer; }
+  input[type=range]::-moz-range-thumb { width:24px; height:24px; border-radius:50%; background:#fff; border:0; box-shadow:0 0 0 5px rgba(255,77,141,.35); cursor:pointer; }
+  .sw { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:2px 0; cursor:pointer; position:relative; }
+  .sw div b { display:block; font-size:13.5px; } .sw div span { font-size:12px; color:var(--mute); }
+  .sw input { position:absolute; opacity:0; pointer-events:none; }
+  .sw u { flex:0 0 auto; width:46px; height:28px; border-radius:999px; background:rgba(255,255,255,.14); position:relative; transition: background .3s; }
+  .sw u::after { content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition: transform .3s var(--ease); }
+  .sw input:checked + u { background: linear-gradient(120deg, var(--batt), var(--batt2)); } .sw input:checked + u::after { transform: translateX(18px); }
+  h3 { margin:0 0 12px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--mute); font-weight:650; }
+  footer { color:var(--mute); font-size:12px; padding:14px 6px 0; }
+  @media (prefers-reduced-motion: reduce) { .aurora, .wave { animation:none; } * { transition:none !important; } }
 </style>
 </head>
 <body>
+<div class="aurora"></div>
 <main>
-  <h1>Magazyn energii – jeden próg, który wędruje w ciągu doby</h1>
+  <header>
+    <div class="eyebrow">Magazyn energii · jak to działa</div>
+    <h1>Jeden próg.<br>Cała doba.</h1>
+    <p class="lead">Falownik zna jedną regułę: nie rozładowuj baterii poniżej progu. Automat tylko przesuwa ten próg w górę i w dół razem z ceną prądu i słońcem.</p>
+  </header>
 
-  <div class="card">
-    <div class="tabs" id="tabs"></div>
-    <div class="seg" id="evening"></div>
-  </div>
-
-  <div class="card">
-    <svg id="chart" viewBox="0 0 720 330" role="img" aria-label="Stan baterii i dolny próg w ciągu doby"></svg>
-    <div class="legend">
-      <span><i style="background:var(--batt)"></i>stan baterii</span>
-      <span><i style="background:#ddd;height:0;border-top:2px dashed #ddd"></i>dolny próg</span>
-      <span><i style="background:var(--sun);opacity:.6;height:8px"></i>słońce</span>
-      <span><i style="background:#2c4435;height:8px"></i>tani prąd</span>
-    </div>
-    <div class="ctrl">
-      <button id="play" aria-label="Start / pauza">▶</button>
-      <input id="time" type="range" min="0" max="287" value="0" aria-label="Godzina">
+  <div class="card" style="margin-bottom:14px">
+    <div class="chips" id="scen"></div>
+    <div class="segs">
+      <div class="seg" id="day"></div>
+      <div class="seg" id="eve"></div>
     </div>
   </div>
 
-  <div class="two">
-    <div class="card">
-      <div class="now"><span class="t" id="clock">00:00</span><span class="soc" id="soc">–</span><span class="pill" id="zone"></span></div>
-      <p id="why"></p>
-    </div>
-    <div class="card">
-      <svg class="flow" viewBox="0 0 320 190" role="img" aria-label="Skąd płynie energia">
-        <line id="f-sun-home" class="sun"  x1="160" y1="34"  x2="270" y2="95"/>
-        <line id="f-sun-batt" class="sun"  x1="160" y1="34"  x2="160" y2="156"/>
-        <line id="f-sun-grid" class="sun"  x1="160" y1="34"  x2="50"  y2="95"/>
-        <line id="f-grid-home" class="grid" x1="50"  y1="95"  x2="270" y2="95"/>
-        <line id="f-grid-batt" class="grid" x1="50"  y1="95"  x2="160" y2="156"/>
-        <line id="f-batt-home" class="batt" x1="160" y1="156" x2="270" y2="95"/>
-        <circle cx="160" cy="34" r="26" stroke="var(--sun)"/><text x="160" y="38">Słońce</text>
-        <circle cx="50" cy="95" r="26" stroke="var(--grid)"/><text x="50" y="99">Sieć</text>
-        <circle cx="270" cy="95" r="26" stroke="#bbb"/><text x="270" y="99">Dom</text>
-        <circle cx="160" cy="156" r="26" stroke="var(--batt)"/><text x="160" y="160">Bateria</text>
+  <div class="grid">
+    <div class="card scene" id="scene">
+      <div class="hud">
+        <div><div class="clock" id="clock">00:00</div><div class="phase" id="phase"></div></div>
+        <div style="text-align:right"><span class="tag" id="zone"></span><div class="price" id="price"></div></div>
+      </div>
+      <svg viewBox="0 0 400 452" role="img" aria-label="Przepływ energii między słońcem, siecią, baterią i domem">
+        <defs>
+          <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6aa3"/><stop offset="1" stop-color="#8b4dff"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+          <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#000" fill-opacity=".28"/><line x1="0" y1="0" x2="0" y2="7" stroke="#fff" stroke-opacity=".34" stroke-width="2"/></pattern>
+          <clipPath id="cap"><rect x="144" y="176" width="112" height="196" rx="30"/></clipPath>
+          <radialGradient id="pSun"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffc23d"/><stop offset="1" stop-color="#ffc23d" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pGrid"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#4aa8ff"/><stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pBatt"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ff4d8d" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pHeat"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#ffc23d" stop-opacity=".7"/><stop offset="1" stop-color="#ffc23d" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g id="stars"></g>
+        <circle id="sunHalo" cx="200" cy="98" r="78" fill="url(#halo)" opacity="0"/>
+
+        <path class="flow" id="p-sun-batt" d="M200,128 L200,168"/>
+        <path class="flow" id="p-sun-home" d="M226,106 C304,118 354,158 354,206"/>
+        <path class="flow" id="p-sun-grid" d="M174,106 C96,118 46,158 46,206"/>
+        <path class="flow" id="p-grid-batt" d="M70,258 C92,284 118,292 142,292"/>
+        <path class="flow" id="p-grid-home" d="M50,270 C78,446 322,446 350,270"/>
+        <path class="flow" id="p-batt-home" d="M258,292 C282,292 308,284 330,258"/>
+        <path class="flow" id="p-home-heat" d="M368,266 C382,300 378,332 362,360"/>
+
+        <g class="lock" id="lock" transform="translate(200,148)">
+          <circle r="11" fill="#1a0f1f" stroke="#ff5d5d" stroke-width="1.6"/>
+          <path d="M-4,-1 V-4 a4,4 0 0 1 8,0 V-1 M-5.5,-1 h11 v7 h-11 z" fill="none" stroke="#ff8d8d" stroke-width="1.6" stroke-linejoin="round"/>
+        </g>
+
+        <rect x="182" y="166" width="36" height="12" rx="5" fill="#fff" fill-opacity=".22"/>
+        <rect x="144" y="176" width="112" height="196" rx="30" fill="#080812" fill-opacity=".62"/>
+        <g clip-path="url(#cap)">
+          <g id="liquid">
+            <path class="wave b" d="M32,7 q14,-9 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 V240 H32 Z" fill="#c75cff" opacity=".45"/>
+            <path class="wave" d="M32,10 q14,-7 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 V240 H32 Z" fill="url(#liq)"/>
+          </g>
+          <g id="floorZone"><rect x="144" y="0" width="112" height="240" fill="url(#hatch)"/></g>
+          <rect x="151" y="184" width="20" height="180" rx="10" fill="#fff" fill-opacity=".07"/>
+        </g>
+        <rect x="144" y="176" width="112" height="196" rx="30" fill="none" stroke="url(#glass)" stroke-width="2"/>
+        <text id="socText" x="200" y="262">80%</text>
+        <g id="floorMark">
+          <line x1="140" x2="266" y1="0" y2="0" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".22"/>
+          <line x1="140" x2="266" y1="0" y2="0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="79" y="-10" width="60" height="20" rx="10" fill="#14101f" fill-opacity=".85" stroke="#fff" stroke-opacity=".55"/>
+          <text id="floorLabel" x="109" y="3.6" text-anchor="middle">PRÓG 30%</text>
+        </g>
+
+        <g class="node" transform="translate(200,98)">
+          <circle r="30" stroke="var(--sun)"/><g stroke="var(--sun)"><circle r="5.5" cy="-7" style="fill:none;stroke-width:1.9"/>
+          <path d="M0,-18.5 v-3 M0,7 v-3 M-11.5,-7 h-3 M14.5,-7 h-3 M-8.2,-15.2 l-2,-2 M10.2,3.2 l-2,-2 M8.2,-15.2 l2,-2 M-10.2,3.2 l2,-2"/></g>
+          <text y="19" class="kw" id="kw-sun">0,0 kW</text>
+        </g>
+        <g class="node" transform="translate(46,238)">
+          <circle r="30" stroke="var(--grid)"/><g stroke="var(--grid)"><path d="M-7,3 L0,-19 L7,3 M-5,-4 H5 M-8,-11 H8 M-3.2,-11 L5,-4 M3.2,-11 L-5,-4"/></g>
+          <text y="16">Sieć</text><text y="46" class="kw" id="kw-grid">0,0 kW</text>
+        </g>
+        <g class="node" transform="translate(354,238)">
+          <circle r="30" stroke="var(--home)"/><g stroke="var(--home)"><path d="M-10,-9 L0,-19 L10,-9 M-7,-11 V2 H7 V-11"/></g>
+          <text y="16">Dom</text><text y="46" class="kw" id="kw-home">0,0 kW</text>
+        </g>
+        <g class="node" id="n-heat" transform="translate(346,388)">
+          <circle r="26" stroke="var(--heat)"/><g stroke="var(--heat)"><path d="M0,-17 C6,-9 7,-5 0,1 C-7,-5 -6,-9 0,-17 Z"/></g>
+          <text y="15" style="font-size:10.5px">Grzałka</text>
+        </g>
+        <g id="parts"></g>
       </svg>
     </div>
-  </div>
 
-  <div class="card">
-    <div class="sum">
-      <div><b id="s-exp">–</b><span>kupione drogo (kWh)</span></div>
-      <div><b id="s-cheap">–</b><span>kupione tanio (kWh)</span></div>
-      <div><b id="s-out">–</b><span>oddane do sieci (kWh)</span></div>
+    <div class="card say">
+      <div class="eyebrow" id="sayEyebrow"></div>
+      <h2 id="sayTitle"></h2>
+      <p id="sayText"></p>
+      <div class="rules" id="rules"></div>
+    </div>
+
+    <div class="card tl span2">
+      <svg id="chart" viewBox="0 0 720 250" role="img" aria-label="Doba: stan baterii, próg, słońce i cena sprzedaży"></svg>
+      <div class="transport">
+        <button class="play" id="play" aria-label="Start / pauza">❚❚</button>
+        <div class="legend">
+          <span><i style="background:linear-gradient(90deg,var(--batt),var(--batt2))"></i>bateria</span>
+          <span><i style="background:none;height:0;border-top:2px dashed #fff"></i>próg</span>
+          <span><i style="background:var(--sun);height:8px;opacity:.6"></i>słońce</span>
+          <span><i style="background:#7ee3ff"></i>cena sprzedaży</span>
+          <span><i style="background:var(--cheap);height:8px;opacity:.6"></i>tani prąd</span>
+          <span><i style="background:var(--sun);height:8px"></i>blokada poranna</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="span2 stats">
+      <div class="stat"><span>Kupione drogo</span><b id="s-exp">0</b><em id="s-exp2"></em></div>
+      <div class="stat"><span>Kupione tanio</span><b id="s-cheap">0</b><em id="s-cheap2"></em></div>
+      <div class="stat"><span>Sprzedane</span><b id="s-out">0</b><em id="s-out2"></em></div>
+      <div class="stat"><span>Bilans doby</span><b id="s-bal">0</b><em id="s-bal2"></em></div>
+    </div>
+
+    <div class="card span2">
+      <h3>Pokrętła automatu</h3>
+      <div class="ctl">
+        <div class="sl"><label for="hold"><span>Poziom trzymania · próg, gdy prąd jest tani</span><output id="hold-o"></output></label><input id="hold" type="range" min="30" max="100" step="5"></div>
+        <div class="sl"><label for="target"><span>Cel popołudniowy · próg w oknie 13–15</span><output id="target-o"></output></label><input id="target" type="range" min="30" max="100" step="5"></div>
+        <div class="sl"><label for="floor"><span>Dolny próg · gdy prąd jest drogi</span><output id="floor-o"></output></label><input id="floor" type="range" min="20" max="60" step="5"></div>
+        <div></div>
+        <label class="sw"><div><b>Blokada poranna</b><span>rano najpierw sprzedaż po wysokiej cenie, bateria później</span></div><input type="checkbox" id="mh"><u></u></label>
+        <label class="sw"><div><b>Grzałka wody</b><span>odbiornik nadwyżki: grzeje, gdy bateria pełna, a sprzedaż tania</span></div><input type="checkbox" id="heat"><u></u></label>
+        <label class="sw"><div><b>Bateria dawno nie była pełna</b><span>najbliższa noc ładuje do 100% (wyrównanie ogniw)</span></div><input type="checkbox" id="full"><u></u></label>
+        <label class="sw"><div><b>Jutro słaby dzień</b><span>prognoza nie pokryje domu i baterii: noc trzyma poziom z chłodniejszego trybu</span></div><input type="checkbox" id="weak"><u></u></label>
+      </div>
     </div>
   </div>
-
-  <div class="card">
-    <div class="row"><label for="hold">Poziom trzymania – próg, gdy prąd jest tani (noc 22–06)</label><input id="hold" type="range" min="30" max="100" step="5"><output id="hold-o"></output></div>
-    <div class="row"><label for="target">Cel popołudniowy – próg w oknie 13–15</label><input id="target" type="range" min="30" max="100" step="5"><output id="target-o"></output></div>
-    <div class="row"><label for="floor">Dolny próg, gdy prąd jest drogi (06–13 i 15–22)</label><input id="floor" type="range" min="20" max="60" step="5"><output id="floor-o"></output></div>
-  </div>
+  <footer>Reguły są uproszczoną kopią planu magazynu z Home Assistanta. Zużycie, słońce i ceny to dane przykładowe.</footer>
+  <div id="err" hidden></div>
 </main>
 
 <script>
-const CAP = 10.7, DT = 1/12, N = 288;
+window.onerror = (m, s, l) => { document.getElementById('err').textContent = m + ' @' + l; };
+const $ = (id) => document.getElementById(id);
+const CAP = 10.7, DT = 1/12, N = 288, BUY_CHEAP = 0.62, BUY_EXP = 1.18;
+const HOLDS = { winter:80, transition:60, summer:50 }, COLDER = { summer:'transition', transition:'winter', winter:'winter' };
 const SCEN = {
-  winter:  { name:'Zima',                 mode:'winter',     hold:80, target:90, sun:[8,15.5,0.4] },
-  cloudy:  { name:'Przejściowy, chmury',  mode:'transition', hold:60, target:80, sun:[6.5,17.5,0.9] },
-  sunny:   { name:'Przejściowy, słońce',  mode:'transition', hold:60, target:80, sun:[6.5,17.5,4.5] },
-  summer:  { name:'Lato',                 mode:'summer',     hold:50, target:80, sun:[5,20,7] },
+  winter: { name:'Zima', sub:'krótki dzień', mode:'winter', target:90, mh:false, heat:false, sun:[7.6,15.6,0.5],
+            rce:[[0,.42],[6,.50],[8,.70],[11,.55],[13,.48],[15,.60],[17,.90],[20,.70],[22,.50],[24,.42]] },
+  cloudy: { name:'Przejściowy', sub:'chmury', mode:'transition', target:80, mh:false, heat:true, sun:[6.5,17.5,1.0],
+            rce:[[0,.45],[7,.65],[10,.50],[13,.42],[16,.60],[19,.85],[22,.55],[24,.45]] },
+  sunny:  { name:'Przejściowy', sub:'słońce', mode:'transition', target:80, mh:false, heat:true, sun:[6.5,17.5,5.0],
+            rce:[[0,.40],[6,.45],[7.5,.60],[9,.45],[11,.20],[13,.12],[15,.25],[17,.50],[19,.80],[22,.50],[24,.42]] },
+  summer: { name:'Lato', sub:'pełne słońce', mode:'summer', target:80, mh:true, heat:true, sun:[4.8,20.5,7.5],
+            rce:[[0,.35],[5,.38],[7,.54],[8.5,.44],[10,.14],[12,.01],[14,.03],[16,.15],[18,.40],[20,.75],[22,.55],[24,.40]] },
 };
-const EVE = { normal:{name:'Zwykły wieczór', kw:0.55}, heavy:{name:'Ciężki wieczór', kw:0.8} };
-const st = { scen:'winter', eve:'normal', hold:80, target:90, floor:30, i:0, playing:false };
-let sim = [];
+const st = { scen:'summer', work:true, eve:'normal', hold:50, target:80, floor:30, mh:true, heat:true, full:false, weak:false, i:60, playing:true };
+let sim = [], tot = {}, cheapWin = { start:0, avg:0 };
 
 const pv = (t, s) => (t <= s[0] || t >= s[1]) ? 0 : s[2] * Math.pow(Math.sin(Math.PI * (t - s[0]) / (s[1] - s[0])), 1.5);
-const load = (t) => (t >= 15 && t < 22) ? EVE[st.eve].kw : (t >= 6 && t < 8) ? 0.5 : 0.25;
-const cheap = (t) => t >= 22 || t < 6 || (t >= 13 && t < 15);
+function lerpPts(pts, t) { for (let k = 1; k < pts.length; k++) if (t <= pts[k][0]) { const [a, va] = pts[k-1], [b, vb] = pts[k]; return va + (vb - va) * (t - a) / (b - a); } return pts[pts.length-1][1]; }
+const load = (t) => (t >= 15 && t < 22) ? (st.eve === 'heavy' ? 0.8 : 0.55) : (t >= 6 && t < 8) ? 0.5 : (!st.work && t >= 8 && t < 15) ? 0.45 : 0.25;
+const isCheap = (t) => !st.work || t >= 22 || t < 6 || (t >= 13 && t < 15);
+const isNight = (t) => t >= 22 || t < 6;
 
-function block(t) {
-  if (t >= 22 || t < 6)  return { key:'night', floor: st.hold };
-  if (t >= 13 && t < 15) return { key:'noon',  floor: st.target };
-  return { key:'peak', floor: st.floor };
+function nightLevel() {
+  const mode = SCEN[st.scen].mode;
+  if (st.full) return { v:100, why:'full' };
+  if (st.weak && mode !== 'winter') return { v: Math.max(HOLDS[COLDER[mode]], st.hold), why:'weak' };
+  return { v: st.hold, why:'' };
 }
 
 function simulate() {
-  const sc = SCEN[st.scen], out = [];
-  let soc = st.hold;
+  const sc = SCEN[st.scen], mode = sc.mode, out = [], nl = nightLevel();
+  let best = { start:0, avg:9 };
+  for (let s0 = 0; s0 <= 21; s0 += 0.5) { let a = 0; for (let k = 0; k < 6; k++) a += lerpPts(sc.rce, s0 + k * 0.5 + 0.25); a /= 6; if (a < best.avg) best = { start:s0, avg:a }; }
+  cheapWin = best;
+  let soc = nl.v, heated = 0;
   for (let day = 0; day < 3; day++) {
+    heated = 0;
     for (let i = 0; i < N; i++) {
-      const t = i * DT, p = pv(t, sc.sun), l = load(t), b = block(t);
-      let remaining = 0; for (let j = i; j < N; j++) remaining += pv(j * DT, sc.sun) * DT;
-      remaining *= 0.9;
-      const need = Math.max(b.floor - soc, 0) / 100 * CAP + 0.4 * Math.max(20 - Math.floor(t), 0);
-      const sunCharging = p - l >= 0.5;
-      let gridOK = false, waitFc = false;
-      if (b.key === 'night') gridOK = true;
-      if (b.key === 'noon') {
-        if (sc.mode === 'winter') gridOK = !sunCharging;
-        else if (t >= 14) gridOK = remaining < need; else waitFc = true;
-      }
-      const net = p - l;
+      const t = i * DT, h = Math.floor(t), p = pv(t, sc.sun), l = load(t), rce = lerpPts(sc.rce, t), sell = Math.max(rce, 0) * 1.23, zero = sell <= 0.02;
+      let remaining = 0; for (let j = i; j < N; j++) remaining += pv(j * DT, sc.sun) * DT; remaining *= 0.9;
+      // plan: dolny próg i zgoda na ładowanie z sieci
+      let key, floor, gridOK = false, waitFc = false;
+      if (isNight(t)) { key = 'night'; floor = nl.v; gridOK = true; }
+      else if (!st.work) { key = 'weekend'; floor = st.hold; gridOK = true; }
+      else if (t >= 13 && t < 15) {
+        key = 'noon'; floor = st.target;
+        const need = (st.target - soc) / 100 * CAP + 0.4 * Math.max(20 - h, 0);
+        if (soc < st.target) { if (mode === 'winter') gridOK = !(p - l >= 0.5); else if (h >= 14) gridOK = remaining < need; else waitFc = true; }
+      } else { key = t < 13 ? 'morning' : 'evening'; floor = st.floor; }
+      // blokada poranna
+      let mh = false, mhWhy = '';
+      if (!st.mh) mhWhy = 'off';
+      else if (p <= 0) mhWhy = 'noc';
+      else if (h < 6 || h >= 11) mhWhy = 'pora';
+      else if (t >= cheapWin.start) mhWhy = 'okno';
+      else if (!(rce > cheapWin.avg + 0.10)) mhWhy = 'cena';
+      else if (zero) mhWhy = 'zero';
+      else { const need = (100 - soc) / 100 * CAP + 0.4 * Math.max(20 - h, 0); if (remaining >= need * 1.5) mh = true; else mhWhy = 'prognoza'; }
+      // odbiornik nadwyżki
+      let heatOn = false, heatWhy = '';
+      if (!st.heat) heatWhy = 'off';
+      else if (mode === 'winter') heatWhy = 'zima';
+      else if (heated >= 6) heatWhy = 'woda';
+      else if (!zero && sell > 0.30) heatWhy = 'cena';
+      else if (!zero && soc < 99.5) heatWhy = 'bateria';
+      else if (p - l < 1.4) heatWhy = 'nadwyzka';
+      else heatOn = true;
+      // przepływy
+      const net = p - l - (heatOn ? 2 : 0);
       let toBatt = 0, fromBatt = 0, imp = 0, exp = 0, gridToBatt = 0;
-      if (net >= 0) {
-        toBatt = Math.min(net, 5, (100 - soc) / 100 * CAP / DT); exp = net - toBatt;
-      } else if (soc > b.floor + 1e-6) {
-        fromBatt = Math.min(-net, 5, (soc - b.floor) / 100 * CAP / DT); imp = -net - fromBatt;
-      } else imp = -net;
-      if (gridOK && soc < b.floor - 1e-6) { gridToBatt = Math.min(4, (b.floor - soc) / 100 * CAP / DT); imp += gridToBatt; }
-      if (day === 2) out.push({ t, soc, floor:b.floor, key:b.key, pv:p, load:l, toBatt, fromBatt, gridToBatt, exp,
-                                impHome: imp - gridToBatt, imp, cheap: cheap(t), gridOK, waitFc });
+      if (net >= 0) { toBatt = mh ? 0 : Math.min(net, 5, (100 - soc) / 100 * CAP / DT); exp = net - toBatt; }
+      else if (soc > floor + 1e-6) { fromBatt = Math.min(-net, 5, (soc - floor) / 100 * CAP / DT); imp = -net - fromBatt; }
+      else imp = -net;
+      if (gridOK && !mh && soc < floor - 1e-6) { gridToBatt = Math.min(4, (floor - soc) / 100 * CAP / DT); imp += gridToBatt; }
+      if (day === 2) out.push({ t, soc, floor, key, pv:p, load:l, sell, rce, zero, toBatt, fromBatt, gridToBatt, exp, imp, impHome: imp - gridToBatt,
+        cheap:isCheap(t), gridOK, waitFc, mh, mhWhy, heatOn, heatWhy, nl });
+      if (heatOn) heated += 2 * DT;
       soc = Math.min(100, Math.max(0, soc + (toBatt + gridToBatt - fromBatt) * DT / CAP * 100));
     }
   }
   sim = out;
+  tot = { e:0, c:0, o:0, rev:0, heat:0 };
+  sim.forEach(s => { if (s.cheap) tot.c += s.imp * DT; else tot.e += s.imp * DT; tot.o += s.exp * DT; tot.rev += s.exp * DT * s.sell; if (s.heatOn) tot.heat += 2 * DT; });
 }
 
-// ---------- chart ----------
-const X0 = 40, X1 = 712, Y0 = 14, Y1 = 290;
-const x = (t) => X0 + (X1 - X0) * t / 24, y = (v) => Y1 - (Y1 - Y0) * v / 100;
-const el = (name, attrs, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name);
-  for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+// ---------- scena ----------
+const SVGNS = 'http://www.w3.org/2000/svg';
+const el = (n, a, txt) => { const e = document.createElementNS(SVGNS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
+const BAT_TOP = 176, BAT_H = 196, yOf = (pct) => BAT_TOP + BAT_H * (1 - pct / 100);
+const FLOWS = { 'sun-batt':'pSun', 'sun-home':'pSun', 'sun-grid':'pSun', 'grid-batt':'pGrid', 'grid-home':'pGrid', 'batt-home':'pBatt', 'home-heat':'pHeat' };
+const paths = {}, lens = {}, parts = [], acc = {}; let power = {};
+for (const k in FLOWS) { paths[k] = $('p-' + k); lens[k] = paths[k].getTotalLength(); acc[k] = 0; }
+for (let k = 0; k < 46; k++) $('stars').append(el('circle', { class:'star', cx:(k * 97 % 400), cy:(k * 53 % 300) + 4, r:(k % 3 ? .7 : 1.2), opacity:.2 + (k % 5) * .15 }));
 
+const SKY = [[0,[7,9,26],[18,14,46]], [4.5,[10,13,40],[32,20,66]], [6.5,[30,34,92],[150,70,110]], [9,[18,52,104],[40,112,150]], [13,[14,58,112],[34,128,160]],
+             [17,[26,40,100],[120,80,120]], [19.5,[34,22,78],[168,66,96]], [21.5,[12,12,40],[40,22,70]], [24,[7,9,26],[18,14,46]]];
+function sky(t) { for (let k = 1; k < SKY.length; k++) if (t <= SKY[k][0]) { const a = SKY[k-1], b = SKY[k], f = (t - a[0]) / (b[0] - a[0]);
+  const mix = (x, y) => 'rgb(' + x.map((v, q) => Math.round(v + (y[q] - v) * f)).join(',') + ')'; return [mix(a[1], b[1]), mix(a[2], b[2])]; } return ['#07091a', '#120e2e']; }
+
+let last = performance.now(), stepAcc = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (st.playing) { stepAcc += dt; while (stepAcc > 0.11) { stepAcc -= 0.11; st.i = (st.i + 1) % N; show(); } }
+  for (const k in FLOWS) { const kw = power[k] || 0; if (kw > 0.02) { acc[k] += dt * Math.min(9, 1.4 + kw * 1.5);
+      while (acc[k] >= 1) { acc[k] -= 1; if (parts.length < 150) { const c = el('circle', { r: Math.min(8.5, 5 + kw * .5), fill:`url(#${FLOWS[k]})` }); $('parts').append(c); parts.push({ k, u:0, c }); } } } }
+  for (let q = parts.length - 1; q >= 0; q--) { const pt = parts[q]; pt.u += dt * 150 / lens[pt.k];
+    if (pt.u >= 1) { pt.c.remove(); parts.splice(q, 1); continue; } const xy = paths[pt.k].getPointAtLength(pt.u * lens[pt.k]); pt.c.setAttribute('cx', xy.x); pt.c.setAttribute('cy', xy.y); pt.c.setAttribute('opacity', Math.min(1, pt.u * 6, (1 - pt.u) * 6)); }
+  requestAnimationFrame(frame);
+}
+
+// ---------- oś czasu ----------
+const X0 = 34, X1 = 712, Y0 = 34, Y1 = 214, tx = (t) => X0 + (X1 - X0) * t / 24, ty = (v) => Y1 - (Y1 - Y0) * v / 100;
+const socPath = (n) => sim.slice(0, n + 1).map((s, k) => (k ? 'L' : 'M') + tx(s.t).toFixed(1) + ',' + ty(s.soc).toFixed(1)).join('');
+function runs(pred) { const r = []; let a = null; sim.forEach((s) => { if (pred(s)) { if (a == null) a = s.t; } else if (a != null) { r.push([a, s.t]); a = null; } }); if (a != null) r.push([a, 24]); return r; }
 function drawChart() {
-  const svg = document.getElementById('chart'); svg.innerHTML = '';
-  for (const [a, b] of [[0, 6], [13, 15], [22, 24]])
-    svg.append(el('rect', { x:x(a), y:Y0, width:x(b)-x(a), height:Y1-Y0, fill:'#2c4435', opacity:.55 }));
-  for (const v of [0, 25, 50, 75, 100]) {
-    svg.append(el('line', { x1:X0, x2:X1, y1:y(v), y2:y(v), stroke:'#333' }));
-    svg.append(el('text', { x:X0-6, y:y(v)+4, fill:'#9a9a9a', 'font-size':12, 'text-anchor':'end' }, v));
-  }
-  for (const h of [0, 6, 13, 15, 22]) svg.append(el('text', { x:x(h), y:Y1+18, fill:'#9a9a9a', 'font-size':12, 'text-anchor': h ? 'middle' : 'start' }, String(h).padStart(2,'0') + ':00'));
-  const peak = Math.max(...Object.values(SCEN).map(s => s.sun[2]));
-  let d = `M${x(0)},${Y1}`; sim.forEach(s => d += `L${x(s.t)},${Y1 - (Y1 - Y0) * 0.55 * s.pv / peak}`); d += `L${x(24)},${Y1}Z`;
-  svg.append(el('path', { d, fill:'#e6a117', opacity:.35 }));
-  d = ''; sim.forEach((s, i) => { d += (i ? 'L' : 'M') + x(s.t) + ',' + y(s.floor) + 'L' + x(s.t + DT) + ',' + y(s.floor); });
-  svg.append(el('path', { d, fill:'none', stroke:'#ddd', 'stroke-width':2, 'stroke-dasharray':'6 5' }));
-  svg.append(el('path', { id:'ghost', fill:'none', stroke:'#e0528a', 'stroke-width':2, opacity:.25, d: socPath(N) }));
-  svg.append(el('path', { id:'live', fill:'none', stroke:'#e0528a', 'stroke-width':3.5, 'stroke-linejoin':'round' }));
-  svg.append(el('line', { id:'cur', y1:Y0, y2:Y1, stroke:'#fff', 'stroke-dasharray':'3 3' }));
-  svg.append(el('circle', { id:'dot', r:6, fill:'#e0528a', stroke:'#fff', 'stroke-width':2 }));
+  const svg = $('chart'); svg.innerHTML = '';
+  const defs = el('defs'); defs.innerHTML = '<linearGradient id="gs" gradientUnits="userSpaceOnUse" x1="34" x2="712" y1="0" y2="0"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#9b5cff"/></linearGradient>' +
+    '<linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d8d" stop-opacity=".28"/><stop offset="1" stop-color="#ff4d8d" stop-opacity="0"/></linearGradient>'; svg.append(defs);
+  for (const [a, b] of runs(s => s.cheap)) { svg.append(el('rect', { x:tx(a), y:Y0, width:tx(b)-tx(a), height:Y1-Y0, fill:'#2bd4a4', opacity:.09 }));
+    svg.append(el('rect', { x:tx(a), y:16, width:tx(b)-tx(a), height:7, rx:3.5, fill:'#2bd4a4', opacity:.75 })); }
+  for (const [a, b] of runs(s => !s.cheap)) svg.append(el('rect', { x:tx(a), y:16, width:tx(b)-tx(a), height:7, rx:3.5, fill:'#ff5d5d', opacity:.55 }));
+  for (const [a, b] of runs(s => s.mh)) { svg.append(el('rect', { x:tx(a), y:Y0, width:tx(b)-tx(a), height:Y1-Y0, fill:'#ffc23d', opacity:.14 }));
+    svg.append(el('rect', { x:tx(a), y:16, width:tx(b)-tx(a), height:7, rx:3.5, fill:'#ffc23d' })); }
+  for (const v of [0, 50, 100]) { svg.append(el('line', { x1:X0, x2:X1, y1:ty(v), y2:ty(v), stroke:'#fff', 'stroke-opacity':.08 })); svg.append(el('text', { x:X0-6, y:ty(v)+4, 'text-anchor':'end' }, v)); }
+  for (const h of [0, 6, 13, 15, 22]) svg.append(el('text', { x:tx(h), y:Y1+18, 'text-anchor': h ? 'middle' : 'start' }, String(h).padStart(2, '0') + ':00'));
+  let d = `M${tx(0)},${Y1}`; sim.forEach(s => d += `L${tx(s.t).toFixed(1)},${(Y1 - (Y1 - Y0) * .6 * s.pv / 7.5).toFixed(1)}`); d += `L${tx(24)},${Y1}Z`;
+  svg.append(el('path', { d, fill:'#ffc23d', opacity:.22 }));
+  svg.append(el('path', { d: sim.map((s, k) => (k ? 'L' : 'M') + tx(s.t).toFixed(1) + ',' + (Y1 - (Y1 - Y0) * Math.min(1, s.sell / 1.2)).toFixed(1)).join(''), fill:'none', stroke:'#7ee3ff', 'stroke-width':1.4, opacity:.6 }));
+  d = ''; sim.forEach((s, k) => { d += (k ? 'L' : 'M') + tx(s.t).toFixed(1) + ',' + ty(s.floor) + 'L' + tx(s.t + DT).toFixed(1) + ',' + ty(s.floor); });
+  svg.append(el('path', { d, fill:'none', stroke:'#fff', 'stroke-width':1.8, 'stroke-dasharray':'5 5', opacity:.8 }));
+  svg.append(el('path', { d: socPath(N), fill:'none', stroke:'url(#gs)', 'stroke-width':2, opacity:.28 }));
+  svg.append(el('path', { id:'area', fill:'url(#ga)' }));
+  svg.append(el('path', { id:'live', fill:'none', stroke:'url(#gs)', 'stroke-width':3.6, 'stroke-linejoin':'round', 'stroke-linecap':'round' }));
+  svg.append(el('line', { id:'cur', y1:12, y2:Y1, stroke:'#fff', 'stroke-width':1.2, opacity:.7 }));
+  svg.append(el('circle', { id:'dotG', r:11, fill:'#ff4d8d', opacity:.3 })); svg.append(el('circle', { id:'dot', r:5.5, fill:'#fff', stroke:'#ff4d8d', 'stroke-width':3 }));
 }
-const socPath = (n) => sim.slice(0, n + 1).map((s, i) => (i ? 'L' : 'M') + x(s.t) + ',' + y(s.soc)).join('');
+const chart = $('chart'); let drag = false;
+const scrub = (e) => { const r = chart.getBoundingClientRect(), xx = (e.clientX - r.left) / r.width * 720; st.i = Math.max(0, Math.min(N - 1, Math.round((xx - X0) / (X1 - X0) * N))); show(); };
+chart.addEventListener('pointerdown', (e) => { drag = true; chart.setPointerCapture(e.pointerId); setPlay(false); scrub(e); });
+chart.addEventListener('pointermove', (e) => drag && scrub(e)); chart.addEventListener('pointerup', () => drag = false); chart.addEventListener('pointercancel', () => drag = false);
 
-// ---------- current moment ----------
-const fmt = (v) => v.toFixed(1).replace('.', ',');
-function why(s) {
-  const f = Math.round(s.floor), atFloor = s.soc <= s.floor + 0.3;
-  const head = { night:`<b>Noc, prąd tani.</b> Próg stoi wysoko, na poziomie trzymania (${f}%), a sieć może ładować.`,
-                 noon:`<b>13–15, prąd tani.</b> Próg podnosi się do celu popołudniowego (${f}%).`,
-                 peak:`<b>Prąd drogi.</b> Próg schodzi nisko (${f}%), sieć nie ładuje.` }[s.key];
-  let act;
-  if (s.gridToBatt > 0.01) act = 'Bateria jest poniżej progu, więc sieć ją dobija. Dom też idzie z taniej sieci.';
-  else if (s.toBatt > 0.01 && s.exp > 0.01) act = 'Słońce zasila dom i ładuje baterię, reszta idzie do sieci.';
-  else if (s.toBatt > 0.01) act = 'Słońce zasila dom, a nadwyżka ładuje baterię.';
-  else if (s.exp > 0.01) act = 'Bateria pełna: słońce zasila dom, nadwyżka idzie do sieci.';
-  else if (s.fromBatt > 0.01) act = s.key === 'peak' ? 'Bateria jest powyżej progu, więc dom jedzie z baterii zamiast kupować drogi prąd.'
-                                                      : 'Bateria jest powyżej progu, więc dom z niej korzysta.';
-  else if (s.key === 'peak' && atFloor) act = '<span class="bad">Bateria doszła do progu: dom kupuje drogi prąd.</span>';
-  else if (s.key === 'noon' && s.waitFc) act = 'Bateria poniżej celu przestaje zasilać dom. Sieć jeszcze nie ładuje: o 14:00 zdecyduje prognoza słońca.';
-  else if (s.key === 'noon' && !s.gridOK && s.soc < s.floor - 0.3) act = 'Prognoza mówi, że słońce wystarczy, więc sieć nie dobija. Bateria czeka na słońce.';
-  else act = 'Bateria stoi na progu i czeka. Dom idzie z taniej sieci.';
-  return head + ' ' + act;
+// ---------- narracja ----------
+const f1 = (v) => v.toFixed(1).replace('.', ','), f2 = (v) => v.toFixed(2).replace('.', ',');
+function say(s) {
+  const fl = Math.round(s.floor), eb = { night:'Noc · tani prąd', morning:'Poranek · drogi prąd', noon:'13–15 · tani prąd', evening:'Wieczór · drogi prąd', weekend:'Weekend · tani prąd' }[s.key];
+  let title, text;
+  if (s.mh) { title = 'Najpierw sprzedaż, bateria później'; text = `Prąd ze słońca kosztuje teraz w sprzedaży ${f2(s.sell)} zł, a w południe będzie prawie darmowy. Ładowanie baterii jest wstrzymane, nadwyżka idzie do sieci.`; }
+  else if (s.gridToBatt > 0.01) { title = s.key === 'noon' ? 'Sieć dobija przed drogim wieczorem' : 'Sieć ładuje baterię tanim prądem';
+    text = s.key === 'noon' ? `Próg podskoczył do celu ${fl}%, a słońce nie da rady, więc baterię uzupełnia tania sieć.` : `Próg stoi na ${fl}%${s.key === 'night' && s.nl.why === 'full' ? ', bo bateria dawno nie była pełna' : s.key === 'night' && s.nl.why === 'weak' ? ', wyżej niż zwykle, bo jutro słaby dzień' : ''}. Bateria jest niżej, więc sieć ją dobija.`; }
+  else if (s.heatOn) { title = 'Nadwyżka grzeje wodę'; text = `Bateria jest pełna, a sprzedaż daje tylko ${f2(s.sell)} zł. Zamiast oddawać prąd za grosze, automat włącza grzałkę.`; }
+  else if (s.toBatt > 0.01) { title = 'Słońce ładuje baterię'; text = 'Słońce zasila dom, a nadwyżka idzie do baterii' + (s.exp > 0.01 ? ', reszta do sieci.' : '.'); }
+  else if (s.exp > 0.01) { title = 'Bateria pełna, nadwyżka do sieci'; text = `Słońce zasila dom, reszta jest sprzedawana po ${f2(s.sell)} zł.`; }
+  else if (s.fromBatt > 0.01 && !s.cheap) { title = 'Dom jedzie z baterii'; text = `Prąd z sieci jest drogi, więc próg zszedł na ${fl}%. Bateria pracuje, dopóki go nie dotknie.`; }
+  else if (s.fromBatt > 0.01) { title = 'Bateria powyżej progu'; text = `Ponad ${fl}% jest do wzięcia, więc dom na razie korzysta z baterii.`; }
+  else if (!s.cheap && s.impHome > 0.01) { title = '<span class="bad">Bateria na progu: kupujesz drogo</span>'; text = `Bateria doszła do ${fl}% i dalej nie zejdzie. Do końca drogiej strefy dom bierze z sieci.`; }
+  else if (s.key === 'noon' && s.waitFc) { title = 'Bateria czeka na decyzję'; text = `Próg podskoczył do ${fl}%, więc bateria przestała zasilać dom. Czy sieć ją dobije, rozstrzygnie prognoza o 14:00.`; }
+  else if (s.key === 'noon' && s.soc < s.floor - .3) { title = 'Słońce wystarczy'; text = 'Prognoza na resztę dnia pokrywa dom i baterię, więc sieć nie dobija.'; }
+  else if (s.cheap) { title = 'Bateria odpoczywa'; text = `Prąd jest tani, więc dom idzie z sieci, a bateria trzyma ${fl}% na później.`; }
+  else { title = 'Słońce zasila dom'; text = 'Produkcja pokrywa bieżące zużycie, bateria i sieć stoją.'; }
+  $('sayEyebrow').textContent = eb; $('sayTitle').innerHTML = title; $('sayText').textContent = text;
 }
+function rules(s) {
+  const mode = SCEN[st.scen].mode, R = [];
+  const nlTxt = s.nl.why === 'full' ? 'dziś do 100%: wyrównanie ogniw' : s.nl.why === 'weak' ? `dziś ${s.nl.v}%: jutro słaby dzień` : `trzymaj ${s.nl.v}%`;
+  R.push({ t:'Poziom trzymania', d: st.work ? `noc 22–06 · ${nlTxt}` : `noc: ${nlTxt} · dzień: ${st.hold}%`, c: (s.key === 'night' || s.key === 'weekend') ? 'act' : '' });
+  const mhD = { off:'wyłączona w tym trybie', noc:'czeka na wschód słońca', pora:'działa tylko 06–11', okno:'tanie okno już trwa', cena:'cena sprzedaży za niska, żeby czekać', zero:'cena zerowa', prognoza:'prognoza za słaba, bateria ma pierwszeństwo' }[s.mhWhy];
+  R.push({ t:'Blokada poranna', d: s.mh ? `aktywna · sprzedaż po ${f2(s.sell)} zł` : mhD, c: s.mh ? 'act' : s.mhWhy === 'off' ? 'off' : '' });
+  const peak = s.key === 'morning' || s.key === 'evening', hit = peak && s.impHome > 0.01;
+  R.push({ t:'Dolny próg drogiej strefy', d: !st.work ? 'nie dotyczy: weekend ma tani prąd' : hit ? `bateria na ${st.floor}%: zakup drogiego prądu` : peak ? `bateria pracuje do ${st.floor}%` : `06–13 i 15–22 · do ${st.floor}%`, c: !st.work ? 'off' : hit ? 'warn' : peak ? 'act' : '' });
+  let nd = `czeka na 13:00 · cel ${st.target}%`, nc = '';
+  if (!st.work) { nd = 'nie dotyczy w weekend'; nc = 'off'; }
+  else if (s.key === 'noon') { nc = 'act'; nd = s.gridToBatt > 0.01 ? `sieć dobija do ${st.target}%` : s.waitFc ? 'decyzja o 14:00 według prognozy' : s.soc >= st.target - .3 ? `cel ${st.target}% osiągnięty` : mode === 'winter' ? 'słońce ładuje, sieć czeka' : 'słońce wystarczy, sieć czeka'; }
+  R.push({ t:'Dobicie popołudniowe', d: nd, c: nc });
+  const hD = { off:'wyłączony', zima:'wstrzymany w trybie Zima', woda:'woda nagrzana', cena:`czeka: sprzedaż po ${f2(s.sell)} zł się opłaca`, bateria:`czeka: bateria ładuje się (${Math.round(s.soc)}%)`, nadwyzka:'czeka: za mała nadwyżka' }[s.heatWhy];
+  R.push({ t:'Odbiornik nadwyżki', d: s.heatOn ? `grzałka pracuje · sprzedaż tylko ${f2(s.sell)} zł` : hD, c: s.heatOn ? 'act' : (s.heatWhy === 'off' || s.heatWhy === 'zima') ? 'off' : '' });
+  const box = $('rules'); if (!box.children.length) R.forEach(() => { const d = document.createElement('div'); d.innerHTML = '<i></i><div><b></b><span></span></div>'; box.append(d); });
+  R.forEach((r, k) => { const d = box.children[k]; d.className = 'rule ' + r.c; d.querySelector('b').textContent = r.t; d.querySelector('span').textContent = r.d; });
+}
+
 function show() {
-  const s = sim[st.i];
-  const hh = String(Math.floor(s.t)).padStart(2, '0'), mm = String(Math.round((s.t % 1) * 60)).padStart(2, '0');
-  document.getElementById('clock').textContent = `${hh}:${mm}`;
-  document.getElementById('soc').textContent = Math.round(s.soc) + '%';
-  const z = document.getElementById('zone'); z.textContent = s.cheap ? 'tani prąd' : 'drogi prąd'; z.className = 'pill ' + (s.cheap ? 'cheap' : 'exp');
-  document.getElementById('why').innerHTML = why(s);
-  document.getElementById('live').setAttribute('d', socPath(st.i));
-  const cx = x(s.t); const cur = document.getElementById('cur'); cur.setAttribute('x1', cx); cur.setAttribute('x2', cx);
-  const dot = document.getElementById('dot'); dot.setAttribute('cx', cx); dot.setAttribute('cy', y(s.soc));
-  const on = { 'f-sun-home': s.pv > 0.02, 'f-sun-batt': s.toBatt > 0.01, 'f-sun-grid': s.exp > 0.01,
-               'f-grid-home': s.impHome > 0.01, 'f-grid-batt': s.gridToBatt > 0.01, 'f-batt-home': s.fromBatt > 0.01 };
-  for (const id in on) document.getElementById(id).classList.toggle('on', on[id]);
-  document.getElementById('time').value = st.i;
+  const s = sim[st.i]; if (!s) return;
+  const hh = String(Math.floor(s.t)).padStart(2, '0'), mm = String(Math.round((s.t % 1) * 60) % 60).padStart(2, '0');
+  $('clock').textContent = hh + ':' + mm;
+  $('phase').textContent = SCEN[st.scen].name + ' · ' + (st.work ? 'dzień roboczy' : 'weekend');
+  const z = $('zone'); z.textContent = s.cheap ? 'tani prąd' : 'drogi prąd'; z.className = 'tag ' + (s.cheap ? 'cheap' : 'exp');
+  $('price').textContent = 'sprzedaż ' + f2(s.sell) + ' zł/kWh';
+  const [c1, c2] = sky(s.t), sc = $('scene'); sc.style.setProperty('--sky1', c1); sc.style.setProperty('--sky2', c2);
+  $('stars').setAttribute('opacity', s.pv > 0.02 ? 0 : 1);
+  $('sunHalo').setAttribute('opacity', Math.min(.9, s.pv / 6).toFixed(2));
+  $('liquid').style.transform = `translateY(${(yOf(s.soc) - 10).toFixed(1)}px)`;
+  $('floorZone').style.transform = `translateY(${yOf(s.floor).toFixed(1)}px)`; $('floorMark').style.transform = `translateY(${yOf(s.floor).toFixed(1)}px)`;
+  $('socText').textContent = Math.round(s.soc) + '%'; $('floorLabel').textContent = 'PRÓG ' + Math.round(s.floor) + '%';
+  $('kw-sun').textContent = f1(s.pv) + ' kW'; $('kw-home').textContent = f1(s.load) + ' kW';
+  $('kw-grid').textContent = s.exp > 0.01 ? '↑ ' + f1(s.exp) + ' kW' : s.imp > 0.01 ? '↓ ' + f1(s.imp) + ' kW' : '0,0 kW';
+  $('n-heat').style.opacity = st.heat ? (s.heatOn ? 1 : .45) : .15; $('p-home-heat').style.opacity = st.heat ? 1 : .2;
+  power = { 'sun-home': Math.min(s.pv, s.load + (s.heatOn ? 2 : 0)), 'sun-batt': s.toBatt, 'sun-grid': s.exp, 'grid-home': s.impHome, 'grid-batt': s.gridToBatt, 'batt-home': s.fromBatt, 'home-heat': s.heatOn ? 2 : 0 };
+  for (const k in FLOWS) paths[k].classList.toggle('on', power[k] > 0.02);
+  paths['sun-batt'].classList.toggle('blocked', s.mh); $('lock').classList.toggle('on', s.mh);
+  say(s); rules(s);
+  $('live').setAttribute('d', socPath(st.i)); $('area').setAttribute('d', socPath(st.i) + `L${tx(s.t)},${Y1}L${tx(0)},${Y1}Z`);
+  const cx = tx(s.t); $('cur').setAttribute('x1', cx); $('cur').setAttribute('x2', cx);
+  for (const id of ['dot', 'dotG']) { $(id).setAttribute('cx', cx); $(id).setAttribute('cy', ty(s.soc)); }
 }
 function totals() {
-  let e = 0, c = 0, o = 0; sim.forEach(s => { (s.cheap ? (c += s.imp * DT) : (e += s.imp * DT)); o += s.exp * DT; });
-  const se = document.getElementById('s-exp'); se.textContent = fmt(e); se.style.color = e > 0.3 ? 'var(--bad)' : 'var(--ok)';
-  document.getElementById('s-cheap').textContent = fmt(c); document.getElementById('s-out').textContent = fmt(o);
+  const cost = tot.e * BUY_EXP + tot.c * BUY_CHEAP, set = (id, v, unit) => { $(id).innerHTML = v + '<small>' + unit + '</small>'; };
+  set('s-exp', f1(tot.e), 'kWh'); $('s-exp').style.color = tot.e > 0.3 ? 'var(--bad)' : 'var(--ok)'; $('s-exp2').textContent = f2(tot.e * BUY_EXP) + ' zł';
+  set('s-cheap', f1(tot.c), 'kWh'); $('s-cheap2').textContent = f2(tot.c * BUY_CHEAP) + ' zł';
+  set('s-out', f1(tot.o), 'kWh'); $('s-out2').textContent = f2(tot.rev) + ' zł' + (tot.o > 0.05 ? ' · średnio ' + f2(tot.rev / tot.o) + ' zł/kWh' : '');
+  const bal = tot.rev - cost; set('s-bal', (bal >= 0 ? '+' : '−') + f2(Math.abs(bal)), 'zł'); $('s-bal').style.color = bal >= 0 ? 'var(--ok)' : 'var(--ink)';
+  $('s-bal2').textContent = 'sprzedaż minus zakup' + (tot.heat > 0.05 ? ' · grzałka ' + f1(tot.heat) + ' kWh' : '');
 }
 function refresh() {
-  for (const k of ['hold', 'target', 'floor']) { document.getElementById(k).value = st[k]; document.getElementById(k + '-o').textContent = st[k] + '%'; }
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === st.scen));
-  document.querySelectorAll('#evening button').forEach(b => b.classList.toggle('on', b.dataset.k === st.eve));
+  for (const k of ['hold', 'target', 'floor']) { $(k).value = st[k]; $(k + '-o').textContent = st[k] + '%'; }
+  for (const k of ['mh', 'heat', 'full', 'weak']) $(k).checked = st[k];
+  document.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', String(st[b.dataset.g]) === b.dataset.v));
   simulate(); drawChart(); totals(); show();
 }
+function setPlay(v) { st.playing = v; $('play').textContent = v ? '❚❚' : '▶'; }
 
-// ---------- controls ----------
-for (const k in SCEN) { const b = document.createElement('button'); b.textContent = SCEN[k].name; b.dataset.k = k;
-  b.onclick = () => { st.scen = k; st.hold = SCEN[k].hold; st.target = SCEN[k].target; refresh(); }; document.getElementById('tabs').append(b); }
-for (const k in EVE) { const b = document.createElement('button'); b.textContent = EVE[k].name; b.dataset.k = k;
-  b.onclick = () => { st.eve = k; refresh(); }; document.getElementById('evening').append(b); }
-for (const k of ['hold', 'target', 'floor']) document.getElementById(k).oninput = (e) => { st[k] = +e.target.value; refresh(); };
-document.getElementById('time').oninput = (e) => { st.i = +e.target.value; show(); };
-const playBtn = document.getElementById('play');
-playBtn.onclick = () => { st.playing = !st.playing; playBtn.textContent = st.playing ? '❚❚' : '▶'; };
-setInterval(() => { if (st.playing) { st.i = (st.i + 1) % N; show(); } }, 70);
+// ---------- sterowanie ----------
+const btn = (parent, cls, g, v, html, fn) => { const b = document.createElement('button'); b.className = cls; b.dataset.g = g; b.dataset.v = v; b.innerHTML = html; b.onclick = fn; $(parent).append(b); };
+function pick(k) { const sc = SCEN[k]; st.scen = k; st.hold = HOLDS[sc.mode]; st.target = sc.target; st.mh = sc.mh; st.heat = sc.heat; st.i = 60; }
+for (const k in SCEN) btn('scen', 'chip', 'scen', k, SCEN[k].name + '<small>' + SCEN[k].sub + '</small>', () => { pick(k); setPlay(true); refresh(); });
+btn('day', '', 'work', 'true', 'Dzień roboczy', () => { st.work = true; refresh(); }); btn('day', '', 'work', 'false', 'Weekend', () => { st.work = false; refresh(); });
+btn('eve', '', 'eve', 'normal', 'Zwykły wieczór', () => { st.eve = 'normal'; refresh(); }); btn('eve', '', 'eve', 'heavy', 'Ciężki wieczór', () => { st.eve = 'heavy'; refresh(); });
+for (const k of ['hold', 'target', 'floor']) $(k).oninput = (e) => { st[k] = +e.target.value; refresh(); };
+for (const k of ['mh', 'heat', 'full', 'weak']) $(k).onchange = (e) => { st[k] = e.target.checked; refresh(); };
+$('play').onclick = () => setPlay(!st.playing);
+
 const hp = new URLSearchParams(location.hash.slice(1));
-if (SCEN[hp.get('scen')]) { st.scen = hp.get('scen'); st.hold = SCEN[st.scen].hold; st.target = SCEN[st.scen].target; }
-if (EVE[hp.get('eve')]) st.eve = hp.get('eve');
-if (hp.has('i')) st.i = Math.min(N - 1, Math.max(0, +hp.get('i') || 0));
-refresh();
-if (!hp.has('i') && !matchMedia('(prefers-reduced-motion: reduce)').matches) playBtn.click();
+if (SCEN[hp.get('scen')]) pick(hp.get('scen'));
+if (hp.get('day') === 'weekend') st.work = false;
+if (hp.get('eve') === 'heavy') st.eve = 'heavy';
+for (const k of ['mh', 'heat', 'full', 'weak']) if (hp.has(k)) st[k] = hp.get(k) === '1';
+for (const k of ['hold', 'target', 'floor']) if (hp.has(k)) st[k] = +hp.get(k);
+if (hp.has('i')) { st.i = Math.min(N - 1, Math.max(0, +hp.get('i') || 0)); st.playing = false; }
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) st.playing = false;
+setPlay(st.playing); refresh(); requestAnimationFrame(frame);
 </script>
 </body>
 </html>
