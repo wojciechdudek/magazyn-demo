@@ -46,11 +46,14 @@
   .fl { fill:none; stroke-width:3.4; stroke-linecap:round; stroke-dasharray:1 9; opacity:.1; transition:opacity .5s; animation: dash 1s linear infinite; } .fl.on { opacity:1; }
   @keyframes dash { to { stroke-dashoffset:-10; } }
   .arc { opacity:.3; transition:opacity .6s; } .arc.on { opacity:1; }
-  #iaThr, #iaHatch { transition: transform .7s cubic-bezier(.3,1.3,.4,1); }
+  .thr { transition: transform .7s cubic-bezier(.3,1.3,.4,1); }
+  .bar2 { transition: transform 1s cubic-bezier(.3,1.25,.4,1), opacity .5s; }
+  .ic .say2.top { margin:2px 2px 10px; min-height:4.1em; }
+  .ill.one { grid-template-columns:1fr; } .ill.one .ic { max-width:560px; margin:0 auto; width:100%; }
   .gb { transform-box:fill-box; transform-origin:50% 100%; transition: transform 1s cubic-bezier(.3,1.25,.4,1); }
   .gv { transition: transform 1s cubic-bezier(.3,1.25,.4,1), opacity .4s; }
   .fade { transition: opacity .5s; }
-  .mchip rect { fill:rgba(255,255,255,.07); transition: fill .4s; } .mchip.on rect { fill:#ff4d8d; } .mchip text { fill:#b9b6c9; transition: fill .4s; } .mchip.on text { fill:#fff; }
+  .mchip rect { fill:rgba(255,255,255,.14); transition: fill .4s; } .mchip.on rect { fill:#ff4d8d; } .mchip text { fill:#b9b6c9; transition: fill .4s; } .mchip.on text { fill:#fff; }
   .tabs2 { display:flex; gap:6px; margin-bottom:8px; }
   .tabs2 button { flex:1; padding:8px 6px; border-radius:12px; border:1px solid var(--hair); background:rgba(255,255,255,.04); color:var(--mute); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; transition: all .3s var(--ease); }
   .tabs2 button.on { color:#fff; background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); }
@@ -167,67 +170,55 @@
       <pattern id="ihatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#000" fill-opacity=".3"/><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-opacity=".4" stroke-width="1.6"/></pattern>
       <clipPath id="i1c"><rect x="20" y="10" width="44" height="94" rx="13"/></clipPath>
     </defs></svg>
-    <div class="ill">
+    <div class="ill one">
       <figure class="ic">
-        <h4><i>1</i>Jedna reguła, cztery pory doby</h4>
-        <svg id="ia" viewBox="0 0 360 170" role="img" aria-label="Zegar doby z czterema porami i bateria. W każdej porze próg stoi na innej wysokości, a bateria oddaje energię tylko do progu.">
-          <defs><clipPath id="iac"><rect x="160" y="16" width="54" height="134" rx="16"/></clipPath></defs>
-          <g fill="none" stroke-width="13">
-            <circle class="arc" data-p="night" cx="70" cy="80" r="40" stroke="#2bd4a4" stroke-dasharray="81.8 251.33" transform="rotate(240 70 80)"/>
-            <circle class="arc" data-p="morning" cx="70" cy="80" r="40" stroke="#ff5d5d" stroke-dasharray="71.3 251.33" transform="rotate(0 70 80)"/>
-            <circle class="arc" data-p="noon" cx="70" cy="80" r="40" stroke="#2bd4a4" stroke-dasharray="18.9 251.33" transform="rotate(105 70 80)"/>
-            <circle class="arc" data-p="evening" cx="70" cy="80" r="40" stroke="#ff5d5d" stroke-dasharray="71.3 251.33" transform="rotate(135 70 80)"/>
-          </g>
-          <text x="43" y="30" class="it" text-anchor="end">22</text><text x="124" y="83" class="it">6</text><text x="58" y="141" class="it" text-anchor="middle">13</text><text x="28" y="124" class="it" text-anchor="end">15</text>
-          <text id="iaP" x="70" y="78" class="it w" text-anchor="middle" style="font-size:10.5px;font-weight:800;letter-spacing:.06em">NOC</text>
-          <text id="iaZ" x="70" y="91" class="it" text-anchor="middle">tanio</text>
-          <circle id="iaDot" r="6" fill="#fff" stroke="#0b0b16" stroke-width="2.5"/>
-          <rect x="176" y="9" width="22" height="9" rx="3" fill="#fff" opacity=".25"/>
-          <rect x="160" y="16" width="54" height="134" rx="16" fill="#000" opacity=".5"/>
-          <g clip-path="url(#iac)"><rect id="iaLiq" x="160" y="16" width="54" height="134" fill="url(#iliq)"/><g id="iaHatch"><rect x="160" y="0" width="54" height="140" fill="url(#ihatch)"/></g></g>
-          <rect x="160" y="16" width="54" height="134" rx="16" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
-          <text id="iaSoc" x="187" y="92" class="it num" text-anchor="middle" style="paint-order:stroke;stroke:rgba(20,6,30,.5);stroke-width:4px">80%</text>
-          <path class="fl" id="f-bh" d="M218,82 C250,82 270,66 296,58" stroke="#ff4d8d"/>
-          <path class="fl" id="f-gh" d="M316,108 L316,74" stroke="#4aa8ff"/>
-          <path class="fl" id="f-gb" d="M296,132 C270,138 250,134 218,130" stroke="#4aa8ff"/>
-          <g id="iaThr"><line x1="150" x2="224" y1="0" y2="0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-            <rect x="228" y="-10" width="56" height="20" rx="10" fill="#14101f" stroke="#fff" stroke-opacity=".55"/><text id="iaThrT" x="256" y="3.4" class="it w" text-anchor="middle" style="font-weight:800">próg 80%</text></g>
-          <g transform="translate(316,54)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="18" fill="#0b0b16"/><path d="M-9,0 L0,-9 L9,0 M-6,-2 V8 H6 V-2"/></g>
-          <g transform="translate(316,128)" fill="none" stroke="#4aa8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="18" fill="#0b0b16"/><path d="M-6,8 L0,-10 L6,8 M-4,2 H4 M-7,-4 H7"/></g>
-          <text x="316" y="28" class="it" text-anchor="middle">dom</text><text x="316" y="160" class="it" text-anchor="middle">sieć</text>
+        <p class="say2 top" id="icSay"></p>
+        <svg id="ic" viewBox="0 0 360 296" role="img" aria-label="Bilans słońca wybiera tryb, tryb ustawia trzy progi w czterech porach doby, a próg aktualnej pory wyznacza, ile baterii wolno oddać.">
+          <defs><clipPath id="icc"><rect x="62" y="112" width="42" height="130" rx="13"/></clipPath></defs>
+          <text x="24" y="11" class="it" style="letter-spacing:.12em">TRYB WYBIERA SIĘ SAM · PRODUKCJA ÷ ZUŻYCIE Z 7 DNI</text>
+          <g class="mchip" data-m="0"><rect x="24" y="30" width="100" height="10" rx="5"/><text x="74" y="25" text-anchor="middle" style="font-size:11px;font-weight:750">Zima</text></g>
+          <g class="mchip" data-m="1"><rect x="130" y="30" width="100" height="10" rx="5"/><text x="180" y="25" text-anchor="middle" style="font-size:11px;font-weight:750">Przejściowy</text></g>
+          <g class="mchip" data-m="2"><rect x="236" y="30" width="100" height="10" rx="5"/><text x="286" y="25" text-anchor="middle" style="font-size:11px;font-weight:750">Lato</text></g>
+          <text x="127" y="53" class="it" text-anchor="middle">1,2×</text><text x="233" y="53" class="it" text-anchor="middle">3,0×</text>
+          <g id="icNeedle" class="gv"><circle cx="0" cy="35" r="8" fill="#fff" stroke="#0b0b16" stroke-width="2.5"/><text id="icRatio" x="0" y="57" class="it w" text-anchor="middle" style="font-weight:800;font-size:10px">0,6×</text></g>
+
+          <g id="icFac" class="fade" opacity="0"><rect id="icFacR" x="0" y="66" width="190" height="22" rx="11" fill="#0f2530" stroke="#7ee3ff" stroke-opacity=".8"/><text id="icFacT" x="95" y="81" text-anchor="middle" style="font-size:10.5px;font-weight:750;fill:#cdf3ff"></text>
+            <path id="icArr" fill="none" stroke="#7ee3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+          <line x1="116" x2="348" y1="242" y2="242" stroke="#fff" stroke-opacity=".2"/>
+          <rect class="gb bar2" id="b0" x="122" y="112" width="62" height="130" rx="8" fill="#9b5cff"/>
+          <rect class="gb bar2" id="b1" x="190" y="112" width="52" height="130" rx="8" fill="#6f6a8a"/>
+          <rect class="gb bar2" id="b2" x="248" y="112" width="36" height="130" rx="8" fill="#ff4d8d"/>
+          <rect class="gb bar2" id="b3" x="290" y="112" width="52" height="130" rx="8" fill="#6f6a8a"/>
+          <rect id="icGlow" class="fade" x="246" y="110" width="40" height="134" rx="9" fill="none" stroke="#4aa8ff" stroke-width="2.5" opacity="0"/>
+          <g class="gv" id="v0"><text x="153" y="0" class="it num" text-anchor="middle"></text></g><g class="gv" id="v1"><text x="216" y="0" class="it num" text-anchor="middle"></text></g>
+          <g class="gv" id="v2"><text x="266" y="0" class="it num" text-anchor="middle"></text></g><g class="gv" id="v3"><text x="316" y="0" class="it num" text-anchor="middle"></text></g>
+          <text x="153" y="226" class="it w" text-anchor="middle">poziom</text><text x="153" y="236" class="it w" text-anchor="middle">trzymania</text>
+          <text x="216" y="236" class="it w" text-anchor="middle">dolny próg</text><text x="266" y="236" class="it w" text-anchor="middle">cel</text><text x="316" y="236" class="it w" text-anchor="middle">dolny próg</text>
+          <g id="icLocks" class="fade" fill="none" stroke="#d9d6e8" stroke-width="1.7" stroke-linecap="round"><path d="M212,172 v-4 a4,4 0 0 1 8,0 v4 M210,172 h12 v8 h-12 z"/><path d="M312,172 v-4 a4,4 0 0 1 8,0 v4 M310,172 h12 v8 h-12 z"/></g>
+          <g id="icSun" class="fade" opacity="0" transform="translate(216,166)"><circle r="14" fill="#1a0f1f" stroke="#ff5d5d" stroke-width="1.8"/><circle r="4.6" fill="none" stroke="#ffc23d" stroke-width="1.8"/><path d="M0,-9.5 v-2 M0,9.5 v2 M-9.5,0 h-2 M9.5,0 h2" stroke="#ffc23d" stroke-width="1.8" stroke-linecap="round"/><line x1="-9.5" y1="9.5" x2="9.5" y2="-9.5" stroke="#ff5d5d" stroke-width="2.4" stroke-linecap="round"/></g>
+          <path id="icBolt" class="fade" opacity="0" d="M269,172 l-9,15 h6.5 l-3,13 l10,-17 h-6.5 z" fill="#fff" stroke="#4aa8ff" stroke-width="1.2"/>
+          <text x="153" y="255" class="it w" text-anchor="middle">noc</text><text x="216" y="255" class="it w" text-anchor="middle">poranek</text><text x="266" y="255" class="it w" text-anchor="middle">okno</text><text x="316" y="255" class="it w" text-anchor="middle">wieczór</text>
+          <text x="153" y="265" class="it" text-anchor="middle">22–06</text><text x="216" y="265" class="it" text-anchor="middle">06–13</text><text x="266" y="265" class="it" text-anchor="middle">13–15</text><text x="316" y="265" class="it" text-anchor="middle">15–22</text><text x="153" y="275" class="it" text-anchor="middle" style="fill:#8ff0d0">tanio</text><text x="216" y="275" class="it" text-anchor="middle" style="fill:#ffb4b4">drogo</text><text x="266" y="275" class="it" text-anchor="middle" style="fill:#8ff0d0">tanio</text><text x="316" y="275" class="it" text-anchor="middle" style="fill:#ffb4b4">drogo</text>
+          <path d="M216,280 v6 h100 v-6" fill="none" stroke="#b9b6c9" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="236" y="280" width="60" height="12" fill="#0d0c16"/><text x="266" y="290" class="it" text-anchor="middle">ten sam próg</text>
+          <g id="icCur"><line x1="0" x2="0" y1="106" y2="242" stroke="#fff" stroke-width="1.4" stroke-opacity=".75"/><circle cx="0" cy="242" r="3.6" fill="#fff"/></g>
+
+          <rect x="74" y="105" width="18" height="8" rx="3" fill="#fff" opacity=".25"/>
+          <rect x="62" y="112" width="42" height="130" rx="13" fill="#000" opacity=".5"/>
+          <g clip-path="url(#icc)"><rect id="icLiq" x="62" y="112" width="42" height="130" fill="url(#iliq)"/><g id="icHatch" class="thr"><rect x="62" y="0" width="42" height="140" fill="url(#ihatch)"/></g><rect id="icEmpty" x="62" y="112" width="42" height="0" fill="#0a0a13"/></g>
+          <rect x="62" y="112" width="42" height="130" rx="13" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
+          <text id="icSoc" x="83" y="150" class="it num" text-anchor="middle" style="paint-order:stroke;stroke:rgba(20,6,30,.5);stroke-width:4px">80%</text>
+          <g id="icThr" class="thr"><line id="icThrD" x1="106" x2="184" y1="0" y2="0" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/><line x1="54" x2="110" y1="0" y2="0" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></g>
+          <path class="fl" id="f-sb" d="M32,96 C50,98 64,100 76,106" stroke="#ffc23d"/>
+          <path class="fl" id="f-bh" d="M60,160 L34,154" stroke="#ff4d8d"/>
+          <path class="fl" id="f-gh" d="M20,198 L20,166" stroke="#4aa8ff"/>
+          <path class="fl" id="f-gb" d="M34,212 L60,204" stroke="#4aa8ff"/>
+          <g id="icSunN" transform="translate(20,92)" fill="none" stroke="#ffc23d" stroke-width="1.8" stroke-linecap="round"><circle r="13" fill="#0b0b16"/><circle r="4"/><path d="M0,-7.5 v-1.8 M0,7.5 v1.8 M-7.5,0 h-1.8 M7.5,0 h1.8"/></g>
+          <g transform="translate(20,152)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle r="13" fill="#0b0b16"/><path d="M-7,0 L0,-7 L7,0 M-4.6,-1.6 V6 H4.6 V-1.6"/></g>
+          <g transform="translate(20,212)" fill="none" stroke="#4aa8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle r="13" fill="#0b0b16"/><path d="M-4.6,6 L0,-8 L4.6,6 M-3,1.5 H3 M-5.5,-3 H5.5"/></g>
+          
         </svg>
-        <p class="say2" id="iaSay"></p>
-      </figure>
-      <figure class="ic">
-        <h4><i>2</i>Trzy progi i co je przesuwa</h4>
-        <div class="tabs2"><button id="ibTabA">Tryb wybiera wartości</button><button id="ibTabB" class="ext">Świat z zewnątrz koryguje</button></div>
-        <svg id="ib" viewBox="0 0 360 208" role="img" aria-label="Cztery pory doby jako słupki trzech progów: poziom trzymania w nocy, dolny próg rano i wieczorem, cel popołudniowy w oknie.">
-          <g id="ibModes" class="fade">
-            <g class="mchip" data-m="0"><rect x="34" y="6" width="84" height="22" rx="11"/><text x="76" y="21" text-anchor="middle" style="font-size:11px;font-weight:750">Zima</text></g>
-            <g class="mchip" data-m="1"><rect x="126" y="6" width="108" height="22" rx="11"/><text x="180" y="21" text-anchor="middle" style="font-size:11px;font-weight:750">Przejściowy</text></g>
-            <g class="mchip" data-m="2"><rect x="242" y="6" width="84" height="22" rx="11"/><text x="284" y="21" text-anchor="middle" style="font-size:11px;font-weight:750">Lato</text></g>
-          </g>
-          <g id="ibFac" class="fade" opacity="0"><rect id="ibFacR" x="0" y="34" width="190" height="22" rx="11" fill="#0f2530" stroke="#7ee3ff" stroke-opacity=".8"/><text id="ibFacT" x="95" y="49" text-anchor="middle" style="font-size:10.5px;font-weight:750;fill:#cdf3ff"></text>
-            <path id="ibArr" fill="none" stroke="#7ee3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <line x1="16" x2="344" y1="164" y2="164" stroke="#fff" stroke-opacity=".2"/>
-          <rect class="gb" id="b0" x="24" y="64" width="92" height="100" rx="8" fill="#9b5cff"/>
-          <rect class="gb" id="b1" x="126" y="64" width="72" height="100" rx="8" fill="#6f6a8a"/>
-          <rect class="gb" id="b2" x="208" y="64" width="44" height="100" rx="8" fill="#ff4d8d"/>
-          <rect class="gb" id="b3" x="262" y="64" width="74" height="100" rx="8" fill="#6f6a8a"/>
-          <rect id="ibGlow" class="fade" x="206" y="62" width="48" height="104" rx="9" fill="none" stroke="#4aa8ff" stroke-width="2.5" opacity="0"/>
-          <g class="gv" id="v0"><text x="70" y="0" class="it num" text-anchor="middle">80%</text></g>
-          <g class="gv" id="v1"><text x="162" y="0" class="it num" text-anchor="middle">30%</text></g>
-          <g class="gv" id="v2"><text x="230" y="0" class="it num" text-anchor="middle">90%</text></g>
-          <g class="gv" id="v3"><text x="299" y="0" class="it num" text-anchor="middle">30%</text></g>
-          <text x="70" y="158" class="it w" text-anchor="middle">poziom trzymania</text><text x="162" y="158" class="it w" text-anchor="middle">dolny próg</text><text x="230" y="158" class="it w" text-anchor="middle">cel</text><text x="299" y="158" class="it w" text-anchor="middle">dolny próg</text>
-          <g id="ibLocks" class="fade" transform="translate(0,-22)" fill="none" stroke="#d9d6e8" stroke-width="1.7" stroke-linecap="round"><path d="M158,118 v-4 a4,4 0 0 1 8,0 v4 M156,118 h12 v8 h-12 z"/><path d="M295,118 v-4 a4,4 0 0 1 8,0 v4 M293,118 h12 v8 h-12 z"/></g>
-          <g id="ibSun" class="fade" opacity="0" transform="translate(162,98)"><circle r="15" fill="#1a0f1f" stroke="#ff5d5d" stroke-width="1.8"/><circle r="5" fill="none" stroke="#ffc23d" stroke-width="1.8"/><path d="M0,-10 v-2 M0,10 v2 M-10,0 h-2 M10,0 h2" stroke="#ffc23d" stroke-width="1.8" stroke-linecap="round"/><line x1="-10" y1="10" x2="10" y2="-10" stroke="#ff5d5d" stroke-width="2.4" stroke-linecap="round"/></g>
-          <path id="ibBolt" class="fade" opacity="0" d="M233,96 l-10,16 h7 l-3.5,14 l11,-18 h-7 z" fill="#fff" stroke="#4aa8ff" stroke-width="1.2"/>
-          <text x="70" y="177" class="it w" text-anchor="middle">noc</text><text x="162" y="177" class="it w" text-anchor="middle">poranek</text><text x="230" y="177" class="it w" text-anchor="middle">okno</text><text x="299" y="177" class="it w" text-anchor="middle">wieczór</text>
-          <text x="70" y="187" class="it" text-anchor="middle">22–06 · tanio</text><text x="162" y="187" class="it" text-anchor="middle">06–13 · drogo</text><text x="230" y="187" class="it" text-anchor="middle">13–15</text><text x="299" y="187" class="it" text-anchor="middle">15–22 · drogo</text>
-          <path d="M162,193 v6 h137 v-6" fill="none" stroke="#b9b6c9" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="198" y="193" width="66" height="12" fill="#0d0c16"/><text x="231" y="203" class="it" text-anchor="middle">ten sam próg</text>
-        </svg>
-        <p class="say2" id="ibSay"></p>
+        <p class="say2" id="icLive"></p>
       </figure>
     </div>
     <div class="pipe" style="justify-content:center"><span class="you">Twoje ustawienia</span><i>+</i><span class="ext">Czynniki zewnętrzne</span><i>→</i><span>Plan doby</span><i>→</i><span>Falownik</span></div>
@@ -460,57 +451,59 @@ $('tour').onclick = () => { if (tourTimer) stopTour(); else { $('plan').scrollIn
 $('ratio').oninput = (e) => { stopTour(); st.ratio = +e.target.value; render('Bilans z 7 dni zmienia tryb, a tryb zmienia obowiązujące wartości progów.'); };
 $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p === 'floor') st.floor = v; else st[sel.p][sel.m] = v; hl(PAR[sel.p].t); render(); };
 
-// ---------- ilustracje ----------
+// ---------- ilustracja ----------
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // A: zegar + bateria (progi trybu Zima)
-  const TOP = 16, H = 134, yOf = (v) => TOP + H * (1 - v / 100), lin = (x, a, b, va, vb) => va + (vb - va) * Math.min(1, Math.max(0, (x - a) / (b - a)));
-  const PN = { night:['NOC', 'tanio', 80], morning:['PORANEK', 'drogo', 30], noon:['OKNO', 'tanio', 90], evening:['WIECZÓR', 'drogo', 30] };
-  function stateA(t) { const u = (t - 22 + 24) % 24; let p, soc;
-    if (u < 8) { p = 'night'; soc = lin(u, 0, 3, 30, 80); } else if (u < 15) { p = 'morning'; soc = lin(u, 8, 15, 80, 58); }
-    else if (u < 17) { p = 'noon'; soc = lin(u, 15, 16.2, 58, 90); } else { p = 'evening'; soc = lin(u, 17, 23, 90, 30); }
-    const thr = PN[p][2], cheap = PN[p][1] === 'tanio', charging = cheap && soc < thr - .2, atFloor = !cheap && soc <= thr + .2;
-    return { p, soc, thr, cheap, charging, atFloor }; }
-  let tA = 5.2, playA = !reduce, lastP = '', lastSay = '';
-  function drawA() { const a = stateA(tA), th = tA * Math.PI / 12;
-    $('iaDot').setAttribute('cx', 70 + 40 * Math.sin(th)); $('iaDot').setAttribute('cy', 80 - 40 * Math.cos(th));
-    const y = yOf(a.soc); $('iaLiq').setAttribute('y', y); $('iaLiq').setAttribute('height', TOP + H - y); $('iaSoc').textContent = Math.round(a.soc) + '%';
-    if (a.p !== lastP) { lastP = a.p; document.querySelectorAll('#ia .arc').forEach(c => c.classList.toggle('on', c.dataset.p === a.p));
-      $('iaP').textContent = PN[a.p][0]; $('iaZ').textContent = PN[a.p][1]; $('iaZ').style.fill = a.cheap ? '#8ff0d0' : '#ffb4b4';
-      $('iaThr').style.transform = `translateY(${yOf(a.thr)}px)`; $('iaHatch').style.transform = `translateY(${yOf(a.thr)}px)`; $('iaThrT').textContent = 'próg ' + a.thr + '%'; }
-    $('f-bh').classList.toggle('on', !a.cheap && !a.atFloor); $('f-gb').classList.toggle('on', a.charging); $('f-gh').classList.toggle('on', a.cheap || a.atFloor);
-    const tz = `<span class="tz ${a.cheap ? 'c' : 'e'}">${PN[a.p][0].toLowerCase()} · ${a.cheap ? 'tani prąd' : 'drogi prąd'}</span>`;
-    const txt = a.charging ? `Próg idzie w górę na <b>${a.thr}%</b>. Bateria jest niżej, więc sieć ją ładuje.` : a.cheap ? `Bateria stoi na progu <b>${a.thr}%</b> i czeka. Dom bierze z taniej sieci.`
-      : a.atFloor ? `Bateria dotknęła progu <b>${a.thr}%</b>. Niżej nie zejdzie, dom bierze z sieci.` : `Próg schodzi na <b>${a.thr}%</b>. Wszystko powyżej zasila dom.`;
-    if (txt !== lastSay) { lastSay = txt; $('iaSay').innerHTML = tz + txt; } }
-  let prevT = performance.now();
-  function loopA(now) { const dt = Math.min(.1, (now - prevT) / 1000); prevT = now; if (playA) { tA = (tA + dt * 24 / 22) % 24; drawA(); } requestAnimationFrame(loopA); }
-  $('ia').onclick = () => { playA = !playA; }; drawA(); requestAnimationFrame(loopA);
-
-  // B: trzy progi, potem czynniki zewnętrzne
-  const BX = [70, 162, 230, 299], BASE = 164;
+  const Y0 = 242, K = 1.3, yv = (v) => Y0 - K * v, BAR = [[122, 62], [190, 52], [248, 36], [290, 52]], BX = [153, 216, 266, 316];
+  const PORA = [[22, 8, 'noc', true], [6, 7, 'poranek', false], [13, 2, 'okno', true], [15, 7, 'wieczór', false]];
   const STEPS = [
-    { tab:'A', m:0, v:[80, 30, 90, 30], say:'<b>Zima.</b> Tryb wybiera wartości dwóch progów: poziom trzymania 80%, cel popołudniowy 90%.' },
-    { tab:'A', m:1, v:[60, 30, 80, 30], say:'<b>Przejściowy.</b> Te same dwa progi schodzą niżej, żeby zostawić miejsce na słońce.' },
-    { tab:'A', m:2, v:[50, 30, 80, 30], say:'<b>Lato.</b> Dolny próg drogiej strefy ani drgnął: jest jeden dla wszystkich trybów.' },
-    { tab:'B', m:2, v:[60, 30, 80, 30], fac:['jutro mało słońca', 0], say:'<b>Próg nocy w górę.</b> Słaba prognoza na jutro: noc trzyma poziom z chłodniejszego trybu.' },
-    { tab:'B', m:2, v:[100, 30, 80, 30], fac:['14 dni bez pełnego ładowania', 0], say:'<b>Próg nocy na 100%.</b> Raz na dwa tygodnie bateria ma się naładować do pełna.' },
-    { tab:'B', m:2, v:[50, 30, 80, 30], fac:['rano droga sprzedaż', 1], sun:1, say:'<b>Próg bez zmian.</b> Do 11:00 słońce idzie do sieci po wysokiej cenie, bateria ładuje się później.' },
-    { tab:'B', m:2, v:[50, 30, 80, 30], fac:['dziś mało słońca', 2], bolt:1, say:'<b>Próg bez zmian.</b> Słońce nie da rady, więc w oknie baterię dobija sieć.' },
+    { m:0, nx:74, r:'0,6×', v:[80, 30, 90, 30], say:'<b>Tryb Zima.</b> Słońce daje mniej niż 1,2× zużycia domu, więc progi stoją wysoko: noc 80%, okno 90%.' },
+    { m:1, nx:174, r:'2,0×', v:[60, 30, 80, 30], say:'<b>Tryb Przejściowy.</b> Słońca przybywa, dwa progi schodzą niżej i zostawiają na nie miejsce.' },
+    { m:2, nx:286, r:'4,0×', v:[50, 30, 80, 30], say:'<b>Tryb Lato.</b> Ponad 3× zużycia: noc tylko 50%. Dolny próg drogiej strefy ani drgnął.' },
+    { m:2, nx:286, r:'4,0×', v:[60, 30, 80, 30], fac:['jutro mało słońca', 0], say:'<b>Z zewnątrz: prognoza na jutro.</b> Noc trzyma poziom z chłodniejszego trybu, 60% zamiast 50%.' },
+    { m:2, nx:286, r:'4,0×', v:[100, 30, 80, 30], fac:['14 dni bez pełnego ładowania', 0], say:'<b>Z zewnątrz: bateria.</b> Raz na dwa tygodnie noc ładuje do 100%.' },
+    { m:2, nx:286, r:'4,0×', v:[50, 30, 80, 30], fac:['rano droga sprzedaż', 1], sun:1, say:'<b>Z zewnątrz: cena.</b> Próg bez zmian, ale do 11:00 słońce idzie do sieci, nie do baterii.' },
+    { m:2, nx:286, r:'4,0×', v:[50, 30, 80, 30], fac:['dziś mało słońca', 2], bolt:1, say:'<b>Z zewnątrz: prognoza na dziś.</b> Próg bez zmian, ale w oknie baterię dobija sieć.' },
   ];
-  let k = 0, timerB = null, playB = !reduce;
-  function drawB() { const s = STEPS[k];
-    $('ibTabA').classList.toggle('on', s.tab === 'A'); $('ibTabB').classList.toggle('on', s.tab === 'B');
-    document.querySelectorAll('#ib .mchip').forEach(c => c.classList.toggle('on', +c.dataset.m === s.m)); $('ibModes').setAttribute('opacity', s.tab === 'A' ? 1 : .45);
-    s.v.forEach((v, i) => { $('b' + i).style.transform = `scaleY(${v / 100})`; const g = $('v' + i); g.style.transform = `translateY(${v < 45 ? BASE - v - 6 : BASE - v + 16}px)`; g.querySelector('text').textContent = v + '%'; });
-    $('ibLocks').setAttribute('opacity', s.tab === 'A' ? 1 : 0); $('ibSun').setAttribute('opacity', s.sun ? 1 : 0); $('v1').style.opacity = s.sun ? 0 : 1; $('ibBolt').setAttribute('opacity', s.bolt ? 1 : 0); $('ibGlow').setAttribute('opacity', s.bolt ? 1 : 0);
-    const f = $('ibFac'); if (s.fac) { const cx = BX[s.fac[1]], x0 = Math.min(360 - 196, Math.max(6, cx - 95)); $('ibFacR').setAttribute('x', x0); $('ibFacT').setAttribute('x', x0 + 95); $('ibFacT').textContent = s.fac[0];
-      const top = s.sun ? 78 : Math.max(62, BASE - s.v[s.fac[1]] - 4); $('ibArr').setAttribute('d', `M${cx},58 V${top} m-4,-4 l4,4 l4,-4`); f.setAttribute('opacity', 1); } else f.setAttribute('opacity', 0);
-    $('ibSay').innerHTML = s.say; }
-  function nextB() { clearTimeout(timerB); if (playB) timerB = setTimeout(() => { k = (k + 1) % STEPS.length; drawB(); nextB(); }, 3300); }
-  $('ibTabA').onclick = () => { k = 0; drawB(); nextB(); }; $('ibTabB').onclick = () => { k = 3; drawB(); nextB(); };
-  $('ib').onclick = () => { k = (k + 1) % STEPS.length; drawB(); nextB(); };
-  drawB(); nextB();
+  let k = 0, t = 4.6, soc = 80, play = !reduce, lastP = -1, lastLive = '', stepT = 0;
+  const DAY = 20, STEP = 5.5;
+  const pora = (h) => h >= 22 || h < 6 ? 0 : h < 13 ? 1 : h < 15 ? 2 : 3;
+  function drawStep() { const s = STEPS[k];
+    document.querySelectorAll('#ic .mchip').forEach(c => c.classList.toggle('on', +c.dataset.m === s.m));
+    $('icNeedle').style.transform = `translateX(${s.nx}px)`; $('icRatio').textContent = s.r;
+    s.v.forEach((v, i) => { $('b' + i).style.transform = `scaleY(${v / 100})`; const g = $('v' + i); g.style.transform = `translateY(${v < 45 ? yv(v) - 6 : yv(v) + 16}px)`; g.querySelector('text').textContent = v + '%'; });
+    $('icLocks').setAttribute('opacity', s.fac ? 0 : 1); $('icSun').setAttribute('opacity', s.sun ? 1 : 0); $('v1').style.opacity = s.sun ? 0 : 1; $('icBolt').setAttribute('opacity', s.bolt ? 1 : 0); $('icGlow').setAttribute('opacity', s.bolt ? 1 : 0);
+    const f = $('icFac'); if (s.fac) { const cx = BX[s.fac[1]], x0 = Math.min(360 - 196, Math.max(112, cx - 95)); $('icFacR').setAttribute('x', x0); $('icFacT').setAttribute('x', x0 + 95); $('icFacT').textContent = s.fac[0];
+      const top = s.sun ? 148 : Math.max(96, yv(s.v[s.fac[1]]) - 4); $('icArr').setAttribute('d', `M${cx},90 V${top} m-4,-4 l4,4 l4,-4`); f.setAttribute('opacity', 1); } else f.setAttribute('opacity', 0);
+    $('icSay').innerHTML = s.say; lastP = -1; }
+  function tick(dh) { const s = STEPS[k], p = pora(t), thr = s.v[p], cheap = PORA[p][3];
+    const sunRate = s.bolt ? 0 : s.m === 2 ? 12 : s.m === 1 ? 5 : 0, sunH = s.m === 2 ? (t >= 8 && t < 17) : (t >= 9 && t < 15), hold = s.sun && t >= 6 && t < 11;
+    let mode;
+    if (sunRate && sunH && hold) mode = 'hold';
+    else if (sunRate && sunH && soc < 100) { soc = Math.min(100, soc + sunRate * dh); mode = 'sun'; }
+    else if (cheap && soc < thr - .3 && (p === 0 || s.m === 0 || s.bolt)) { soc = Math.min(thr, soc + 25 * dh); mode = 'grid'; }
+    else if (soc > thr + .3) { soc = Math.max(thr, soc - (p === 3 ? 9.5 : 3) * dh); mode = 'dis'; }
+    else mode = cheap ? 'wait' : 'floor';
+    // rysunek
+    const y = yv(soc); $('icLiq').setAttribute('y', y); $('icLiq').setAttribute('height', Y0 - y); $('icEmpty').setAttribute('height', Math.max(0, y - 112)); $('icSoc').textContent = Math.round(soc) + '%';
+    const u = ((t - PORA[p][0] + 24) % 24) / PORA[p][1]; $('icCur').setAttribute('transform', `translate(${BAR[p][0] + BAR[p][1] * u},0)`);
+    if (p !== lastP) { lastP = p; for (let i = 0; i < 4; i++) $('b' + i).style.opacity = i === p ? 1 : .55;
+      $('icThr').style.transform = `translateY(${yv(thr)}px)`; $('icHatch').style.transform = `translateY(${yv(thr)}px)`; $('icThrD').setAttribute('x2', BAR[p][0] + BAR[p][1]); }
+    $('f-sb').classList.toggle('on', mode === 'sun'); $('f-bh').classList.toggle('on', mode === 'dis'); $('f-gb').classList.toggle('on', mode === 'grid'); $('f-gh').classList.toggle('on', mode === 'grid' || mode === 'wait' || mode === 'floor');
+    $('icSunN').style.opacity = sunRate && sunH ? 1 : .3;
+    const txt = { sun:'Słońce ładuje baterię.', hold:'Słońce idzie teraz do sieci, bateria czeka.', grid:`Bateria jest poniżej progu <b>${thr}%</b>, więc sieć ją ładuje.`,
+      dis: cheap ? `Ponad próg <b>${thr}%</b> bateria jeszcze zasila dom.` : `Dom jedzie z baterii. Zejdzie najniżej do <b>${thr}%</b>.`,
+      wait: p === 2 && soc < thr - .3 ? `Poniżej celu <b>${thr}%</b> bateria przestaje oddawać i czeka na słońce.` : `Bateria stoi na progu <b>${thr}%</b>, dom bierze z taniej sieci.`,
+      floor:`Bateria dotknęła progu <b>${thr}%</b>: dom bierze z drogiej sieci.` }[mode];
+    const live = `<span class="tz ${cheap ? 'c' : 'e'}">${PORA[p][2]} · ${cheap ? 'tani prąd' : 'drogi prąd'}</span>` + txt;
+    if (live !== lastLive) { lastLive = live; $('icLive').innerHTML = live; } }
+  let prev = performance.now();
+  function loop(now) { const dt = Math.min(.1, (now - prev) / 1000); prev = now;
+    if (play) { stepT += dt; if (stepT >= STEP) { stepT = 0; k = (k + 1) % STEPS.length; drawStep(); } const dh = dt * 24 / DAY; t = (t + dh) % 24; tick(dh); }
+    requestAnimationFrame(loop); }
+  $('ic').onclick = () => { play = !play; };
+  const dbg = new URLSearchParams(location.search); if (dbg.has('k')) { k = +dbg.get('k'); t = +dbg.get('t'); soc = +dbg.get('soc'); play = false; }
+  drawStep(); tick(0); requestAnimationFrame(loop);
 })();
 
 const hp = location.hash.slice(1); if (hp) { try { Object.assign(st, JSON.parse(decodeURIComponent(hp))); } catch (e) {} }
