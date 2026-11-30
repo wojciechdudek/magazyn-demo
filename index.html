@@ -38,7 +38,9 @@
   .ic { margin:0; border-radius:22px; padding:12px; background:rgba(255,255,255,.045); border:1px solid var(--hair); }
   .ic h4 { margin:0 0 8px; font-size:15px; display:flex; gap:8px; align-items:center; letter-spacing:-.01em; }
   .ic h4 i { font-style:normal; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:800; background:linear-gradient(135deg, var(--batt), var(--batt2)); flex:0 0 auto; }
-  .ic svg { width:100%; height:auto; display:block; border-radius:16px; background:rgba(0,0,0,.24); cursor:pointer; }
+  .ic svg { width:100%; height:auto; display:block; border-radius:16px; background:rgba(0,0,0,.24); }
+  .mhit { cursor:pointer; }
+  .facs { margin-top:10px; } .facs > span { display:block; font-size:11.5px; color:var(--mute); margin:0 2px 6px; } .facs .tabs2 { flex-wrap:wrap; margin:0; } .facs .tabs2 button { flex:1 1 44%; }
   .ic .say2 { margin:10px 2px 0; font-size:13.5px; line-height:1.35; min-height:2.7em; color:#d9d6e8; } .ic .say2 b { color:#fff; }
   .ic .say2 .tz { display:inline-block; font-size:11px; font-weight:750; padding:1px 8px; border-radius:999px; margin-right:6px; vertical-align:1px; }
   .tz.c { background:rgba(43,212,164,.18); color:#8ff0d0; } .tz.e { background:rgba(255,93,93,.18); color:#ffb4b4; }
@@ -222,14 +224,16 @@
           <g id="icFac" class="fade" opacity="0" transform="translate(0,4)"><rect id="icFacR" x="0" y="338" width="190" height="22" rx="11" fill="#0f2530" stroke="#7ee3ff" stroke-opacity=".8"/><text id="icFacT" x="95" y="353" text-anchor="middle" style="font-size:10.5px;font-weight:750;fill:#cdf3ff"></text>
             <path id="icArr" fill="#7ee3ff"/></g>
 
-          <text x="180" y="382" class="it" text-anchor="middle" style="letter-spacing:.1em">TRYB WYBIERA SIĘ SAM · PRODUKCJA ÷ ZUŻYCIE Z 7 DNI</text>
+          <text x="180" y="382" class="it" text-anchor="middle" style="letter-spacing:.1em">TRYB Z BILANSU SŁOŃCA · DOTKNIJ, ŻEBY ZMIENIĆ</text>
           <g class="mchip" data-m="0"><rect x="24" y="404" width="100" height="10" rx="5"/><text x="74" y="399" text-anchor="middle" style="font-size:11px;font-weight:750">Zima</text></g>
           <g class="mchip" data-m="1"><rect x="130" y="404" width="100" height="10" rx="5"/><text x="180" y="399" text-anchor="middle" style="font-size:11px;font-weight:750">Przejściowy</text></g>
           <g class="mchip" data-m="2"><rect x="236" y="404" width="100" height="10" rx="5"/><text x="286" y="399" text-anchor="middle" style="font-size:11px;font-weight:750">Lato</text></g>
           <text x="127" y="428" class="it" text-anchor="middle">1,2×</text><text x="233" y="428" class="it" text-anchor="middle">3,0×</text>
-          <g id="icNeedle" class="gv"><circle cx="0" cy="409" r="8" fill="#fff" stroke="#0b0b16" stroke-width="2.5"/><text id="icRatio" x="0" y="431" class="it w" text-anchor="middle" style="font-weight:800;font-size:10px">0,6×</text></g>
+          <rect class="mhit" data-m="0" x="18" y="386" width="108" height="50" fill="transparent"/><rect class="mhit" data-m="1" x="126" y="386" width="108" height="50" fill="transparent"/><rect class="mhit" data-m="2" x="234" y="386" width="108" height="50" fill="transparent"/>
+          <g id="icNeedle" class="gv" style="pointer-events:none"><circle cx="0" cy="409" r="8" fill="#fff" stroke="#0b0b16" stroke-width="2.5"/><text id="icRatio" x="0" y="431" class="it w" text-anchor="middle" style="font-weight:800;font-size:10px">0,6×</text></g>
         </svg>
         <p class="say2" id="icLive"></p>
+        <div class="facs"><span>Co przychodzi z zewnątrz (dotknij):</span><div class="tabs2" id="icFacs"></div></div>
       </figure>
     </div>
     <div class="pipe" style="justify-content:center"><span class="you">Twoje ustawienia</span><i>+</i><span class="ext">Czynniki zewnętrzne</span><i>→</i><span>Plan doby</span><i>→</i><span>Falownik</span></div>
@@ -467,19 +471,26 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const Y0 = 300, yv = (v) => Y0 - v, BT = 26, BH = 134, yb = (v) => BT + BH * (1 - v / 100), BAR = [[20, 92], [122, 72], [204, 44], [258, 82]], BX = [66, 158, 226, 299], COL = ['#b48cff', '#c9c5dc', '#ff7fae', '#c9c5dc'], PN = ['NOC', 'PORANEK', 'OKNO', 'WIECZÓR'];
   const PORA = [[22, 8, 'noc', true], [6, 7, 'poranek', false], [13, 2, 'okno', true], [15, 7, 'wieczór', false]];
-  const STEPS = [
-    { m:0, nx:74, r:'0,6×', v:[80, 30, 90, 30], say:'<b>Tryb Zima.</b> Słońce daje mniej niż 1,2× zużycia domu, więc progi stoją wysoko: noc 80%, okno 90%.' },
-    { m:1, nx:174, r:'2,0×', v:[60, 30, 80, 30], say:'<b>Tryb Przejściowy.</b> Słońca przybywa, dwa progi schodzą niżej i zostawiają na nie miejsce.' },
-    { m:2, nx:286, r:'4,0×', v:[50, 30, 80, 30], say:'<b>Tryb Lato.</b> Ponad 3× zużycia: noc tylko 50%. Dolny próg drogiej strefy ani drgnął.' },
-    { m:2, nx:286, r:'4,0×', v:[60, 30, 80, 30], fac:['jutro mało słońca', 0], say:'<b>Z zewnątrz: prognoza na jutro.</b> Noc trzyma poziom z chłodniejszego trybu, 60% zamiast 50%.' },
-    { m:2, nx:286, r:'4,0×', v:[100, 30, 80, 30], fac:['14 dni bez pełnego ładowania', 0], say:'<b>Z zewnątrz: bateria.</b> Raz na dwa tygodnie noc ładuje do 100%.' },
-    { m:2, nx:286, r:'4,0×', v:[50, 30, 80, 30], fac:['rano droga sprzedaż', 1], sun:1, say:'<b>Z zewnątrz: cena.</b> Próg bez zmian, ale do 11:00 słońce idzie do sieci, nie do baterii.' },
-    { m:2, nx:286, r:'4,0×', v:[50, 30, 80, 30], fac:['dziś mało słońca', 2], bolt:1, say:'<b>Z zewnątrz: prognoza na dziś.</b> Próg bez zmian, ale w oknie baterię dobija sieć.' },
-  ];
-  let k = 0, t = 4.6, soc = 80, play = !reduce, lastP = -1, lastLive = '', stepT = 0;
-  const DAY = 20, STEP = 5.5;
+  const MODE = [
+    { nx:74, r:'0,6×', v:[80, 30, 90, 30], say:'<b>Tryb Zima.</b> Słońce daje mniej niż 1,2× zużycia domu, więc progi stoją wysoko: noc 80%, okno 90%.' },
+    { nx:174, r:'2,0×', v:[60, 30, 80, 30], say:'<b>Tryb Przejściowy.</b> Słońca jest więcej, dwa progi schodzą niżej i zostawiają na nie miejsce.' },
+    { nx:286, r:'4,0×', v:[50, 30, 80, 30], say:'<b>Tryb Lato.</b> Ponad 3× zużycia: noc tylko 50%. Dolny próg drogiej strefy jest ten sam co zimą.' } ];
+  const FACS = [['jutro mało słońca', 0], ['14 dni bez pełnego ładowania', 0], ['rano droga sprzedaż', 1], ['dziś mało słońca', 2]];
+  let M = 0, F = null;
+  function cur() { const s = { m:M, nx:MODE[M].nx, r:MODE[M].r, v:MODE[M].v.slice(), say:MODE[M].say };
+    if (F === null) return s; s.fac = FACS[F];
+    if (F === 0) { if (M === 0) s.say = '<b>Z zewnątrz: prognoza na jutro.</b> W trybie Zima nic nie zmienia, noc i tak trzyma 80%.';
+      else { s.v[0] = Math.max(MODE[M - 1].v[0], s.v[0]); s.say = `<b>Z zewnątrz: prognoza na jutro.</b> Noc trzyma poziom z chłodniejszego trybu: ${s.v[0]}% zamiast ${MODE[M].v[0]}%.`; } }
+    if (F === 1) { s.v[0] = 100; s.say = '<b>Z zewnątrz: bateria.</b> Raz na dwa tygodnie noc ładuje do 100%, w każdym trybie.'; }
+    if (F === 2) { if (M === 2) { s.sun = 1; s.say = '<b>Z zewnątrz: cena.</b> Próg bez zmian, ale do 11:00 słońce idzie do sieci, nie do baterii.'; }
+      else s.say = `<b>Z zewnątrz: cena.</b> W trybie ${['Zima', 'Przejściowy'][M]} blokada poranna jest wyłączona, więc nic się nie zmienia.`; }
+    if (F === 3) { s.bolt = 1; s.say = M === 0 ? '<b>Z zewnątrz: prognoza na dziś.</b> Zimą sieć i tak dobija baterię w oknie, prognoza tego nie zmienia.' : '<b>Z zewnątrz: prognoza na dziś.</b> Próg bez zmian, ale w oknie baterię dobija sieć.'; }
+    return s; }
+  let t = 4.6, soc = 80, play = !reduce, lastP = -1, lastLive = '';
+  const DAY = 20;
   const pora = (h) => h >= 22 || h < 6 ? 0 : h < 13 ? 1 : h < 15 ? 2 : 3;
-  function drawStep() { const s = STEPS[k];
+  function drawStep() { const s = cur();
+    document.querySelectorAll('#icFacs button').forEach((b, i) => b.classList.toggle('on', i === F));
     document.querySelectorAll('#ic .mchip').forEach(c => c.classList.toggle('on', +c.dataset.m === s.m));
     $('icNeedle').style.transform = `translateX(${s.nx}px)`; $('icRatio').textContent = s.r;
     s.v.forEach((v, i) => { $('b' + i).style.transform = `scaleY(${v / 100})`; const g = $('v' + i); g.style.transform = `translateY(${v < 45 ? yv(v) - 6 : yv(v) + 16}px)`; g.querySelector('text').textContent = v + '%'; });
@@ -487,7 +498,7 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
     const f = $('icFac'); if (s.fac) { const cx = BX[s.fac[1]], x0 = Math.min(360 - 196, Math.max(6, cx - 95)); $('icFacR').setAttribute('x', x0); $('icFacT').setAttribute('x', x0 + 95); $('icFacT').textContent = s.fac[0];
       $('icArr').setAttribute('d', `M${cx - 6},338 l6,-7 l6,7 z`); f.setAttribute('opacity', 1); } else f.setAttribute('opacity', 0);
     $('icSay').innerHTML = s.say; lastP = -1; }
-  function tick(dh) { const s = STEPS[k], p = pora(t), thr = s.v[p], cheap = PORA[p][3];
+  function tick(dh) { const s = cur(), p = pora(t), thr = s.v[p], cheap = PORA[p][3];
     const sunRate = s.bolt ? 0 : s.m === 2 ? 12 : s.m === 1 ? 5 : 0, sunH = s.m === 2 ? (t >= 8 && t < 17) : (t >= 9 && t < 15), hold = s.sun && t >= 6 && t < 11;
     let mode;
     if (sunRate && sunH && hold) mode = 'hold';
@@ -514,10 +525,11 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
     if (live !== lastLive) { lastLive = live; $('icLive').innerHTML = live; } }
   let prev = performance.now();
   function loop(now) { const dt = Math.min(.1, (now - prev) / 1000); prev = now;
-    if (play) { stepT += dt; if (stepT >= STEP) { stepT = 0; k = (k + 1) % STEPS.length; drawStep(); } const dh = dt * 24 / DAY; t = (t + dh) % 24; tick(dh); }
+    if (play) { const dh = dt * 24 / DAY; t = (t + dh) % 24; tick(dh); }
     requestAnimationFrame(loop); }
-  $('ic').onclick = () => { play = !play; };
-  const dbg = new URLSearchParams(location.search); if (dbg.has('k')) { k = +dbg.get('k'); t = +dbg.get('t'); soc = +dbg.get('soc'); play = false; }
+  document.querySelectorAll('#ic .mhit').forEach(h => h.onclick = () => { M = +h.dataset.m; drawStep(); });
+  FACS.forEach((f, i) => { const b = document.createElement('button'); b.className = 'ext'; b.textContent = f[0]; b.onclick = () => { F = F === i ? null : i; drawStep(); }; $('icFacs').append(b); });
+  const dbg = new URLSearchParams(location.search); if (dbg.has('k')) { M = +dbg.get('k'); F = dbg.has('f') ? +dbg.get('f') : null; t = +dbg.get('t'); soc = +dbg.get('soc'); play = false; }
   drawStep(); tick(0); requestAnimationFrame(loop);
 })();
 
