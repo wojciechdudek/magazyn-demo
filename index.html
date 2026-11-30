@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magazyn energii – jak działają progi</title>
+<style>
+  :root { --bg:#111; --card:#1c1c1c; --line:#333; --text:#e8e8e8; --muted:#9a9a9a;
+          --batt:#e0528a; --grid:#4a90e2; --sun:#e6a117; --bad:#ff6b5e; --ok:#3fb27f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 18px; margin: 4px 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:12px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tabs button { flex:1 1 auto; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:#262626; color:var(--text); font:inherit; cursor:pointer; }
+  .tabs button.on { background:var(--batt); border-color:var(--batt); font-weight:600; }
+  svg { width:100%; height:auto; display:block; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; color:var(--muted); font-size:13px; margin-top:6px; }
+  .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:5px; }
+  .now { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .now .t { font-size:26px; font-weight:700; font-variant-numeric: tabular-nums; }
+  .now .soc { font-size:20px; color:var(--batt); font-weight:600; font-variant-numeric: tabular-nums; }
+  .pill { padding:3px 10px; border-radius:999px; font-size:13px; font-weight:600; }
+  .pill.cheap { background:#24402f; color:#8fe0b3; } .pill.exp { background:#4a2a26; color:#ffb0a6; }
+  #why { margin:8px 0 0; min-height:3.9em; }
+  #why b { color:#fff; } #why .bad { color:var(--bad); font-weight:600; }
+  .ctrl { display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .ctrl button { width:44px; height:38px; border-radius:10px; border:1px solid var(--line); background:#262626; color:var(--text); font-size:16px; cursor:pointer; }
+  input[type=range] { width:100%; accent-color: var(--batt); }
+  .row { display:grid; grid-template-columns: 1fr 52px; gap:4px 10px; align-items:center; margin-top:10px; }
+  .row label { grid-column:1 / -1; color:var(--muted); font-size:13px; }
+  .row output { text-align:right; font-weight:600; font-variant-numeric: tabular-nums; }
+  .sum { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; text-align:center; }
+  .sum div { background:#242424; border-radius:10px; padding:8px 4px; }
+  .sum b { display:block; font-size:19px; font-variant-numeric: tabular-nums; } .sum span { font-size:12px; color:var(--muted); }
+  .flow line { stroke:#3a3a3a; stroke-width:3; }
+  .flow line.on { stroke-dasharray:7 7; animation: dash .7s linear infinite; }
+  .flow line.sun.on { stroke:var(--sun);} .flow line.grid.on { stroke:var(--grid);} .flow line.batt.on { stroke:var(--batt);}
+  @keyframes dash { to { stroke-dashoffset:-14; } }
+  .flow text { fill:var(--text); font-size:13px; text-anchor:middle; }
+  .flow circle { fill:#222; stroke-width:2.5; }
+  .seg { display:flex; gap:6px; margin-top:10px; }
+  .seg button { flex:1; padding:7px; border-radius:10px; border:1px solid var(--line); background:#262626; color:var(--text); font:inherit; cursor:pointer; }
+  .seg button.on { background:#3a3a3a; border-color:#666; font-weight:600; }
+  @media (min-width: 640px) { .two { display:grid; grid-template-columns: 1fr 1fr; gap:12px; } .two .card { margin-bottom:12px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Magazyn energii – jeden próg, który wędruje w ciągu doby</h1>
+
+  <div class="card">
+    <div class="tabs" id="tabs"></div>
+    <div class="seg" id="evening"></div>
+  </div>
+
+  <div class="card">
+    <svg id="chart" viewBox="0 0 720 330" role="img" aria-label="Stan baterii i dolny próg w ciągu doby"></svg>
+    <div class="legend">
+      <span><i style="background:var(--batt)"></i>stan baterii</span>
+      <span><i style="background:#ddd;height:0;border-top:2px dashed #ddd"></i>dolny próg</span>
+      <span><i style="background:var(--sun);opacity:.6;height:8px"></i>słońce</span>
+      <span><i style="background:#2c4435;height:8px"></i>tani prąd</span>
+    </div>
+    <div class="ctrl">
+      <button id="play" aria-label="Start / pauza">▶</button>
+      <input id="time" type="range" min="0" max="287" value="0" aria-label="Godzina">
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="now"><span class="t" id="clock">00:00</span><span class="soc" id="soc">–</span><span class="pill" id="zone"></span></div>
+      <p id="why"></p>
+    </div>
+    <div class="card">
+      <svg class="flow" viewBox="0 0 320 190" role="img" aria-label="Skąd płynie energia">
+        <line id="f-sun-home" class="sun"  x1="160" y1="34"  x2="270" y2="95"/>
+        <line id="f-sun-batt" class="sun"  x1="160" y1="34"  x2="160" y2="156"/>
+        <line id="f-sun-grid" class="sun"  x1="160" y1="34"  x2="50"  y2="95"/>
+        <line id="f-grid-home" class="grid" x1="50"  y1="95"  x2="270" y2="95"/>
+        <line id="f-grid-batt" class="grid" x1="50"  y1="95"  x2="160" y2="156"/>
+        <line id="f-batt-home" class="batt" x1="160" y1="156" x2="270" y2="95"/>
+        <circle cx="160" cy="34" r="26" stroke="var(--sun)"/><text x="160" y="38">Słońce</text>
+        <circle cx="50" cy="95" r="26" stroke="var(--grid)"/><text x="50" y="99">Sieć</text>
+        <circle cx="270" cy="95" r="26" stroke="#bbb"/><text x="270" y="99">Dom</text>
+        <circle cx="160" cy="156" r="26" stroke="var(--batt)"/><text x="160" y="160">Bateria</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sum">
+      <div><b id="s-exp">–</b><span>kupione drogo (kWh)</span></div>
+      <div><b id="s-cheap">–</b><span>kupione tanio (kWh)</span></div>
+      <div><b id="s-out">–</b><span>oddane do sieci (kWh)</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row"><label for="hold">Poziom trzymania – próg, gdy prąd jest tani (noc 22–06)</label><input id="hold" type="range" min="30" max="100" step="5"><output id="hold-o"></output></div>
+    <div class="row"><label for="target">Cel popołudniowy – próg w oknie 13–15</label><input id="target" type="range" min="30" max="100" step="5"><output id="target-o"></output></div>
+    <div class="row"><label for="floor">Dolny próg, gdy prąd jest drogi (06–13 i 15–22)</label><input id="floor" type="range" min="20" max="60" step="5"><output id="floor-o"></output></div>
+  </div>
+</main>
+
+<script>
+const CAP = 10.7, DT = 1/12, N = 288;
+const SCEN = {
+  winter:  { name:'Zima',                 mode:'winter',     hold:80, target:90, sun:[8,15.5,0.4] },
+  cloudy:  { name:'Przejściowy, chmury',  mode:'transition', hold:60, target:80, sun:[6.5,17.5,0.9] },
+  sunny:   { name:'Przejściowy, słońce',  mode:'transition', hold:60, target:80, sun:[6.5,17.5,4.5] },
+  summer:  { name:'Lato',                 mode:'summer',     hold:50, target:80, sun:[5,20,7] },
+};
+const EVE = { normal:{name:'Zwykły wieczór', kw:0.55}, heavy:{name:'Ciężki wieczór', kw:0.8} };
+const st = { scen:'winter', eve:'normal', hold:80, target:90, floor:30, i:0, playing:false };
+let sim = [];
+
+const pv = (t, s) => (t <= s[0] || t >= s[1]) ? 0 : s[2] * Math.pow(Math.sin(Math.PI * (t - s[0]) / (s[1] - s[0])), 1.5);
+const load = (t) => (t >= 15 && t < 22) ? EVE[st.eve].kw : (t >= 6 && t < 8) ? 0.5 : 0.25;
+const cheap = (t) => t >= 22 || t < 6 || (t >= 13 && t < 15);
+
+function block(t) {
+  if (t >= 22 || t < 6)  return { key:'night', floor: st.hold };
+  if (t >= 13 && t < 15) return { key:'noon',  floor: st.target };
+  return { key:'peak', floor: st.floor };
+}
+
+function simulate() {
+  const sc = SCEN[st.scen], out = [];
+  let soc = st.hold;
+  for (let day = 0; day < 3; day++) {
+    for (let i = 0; i < N; i++) {
+      const t = i * DT, p = pv(t, sc.sun), l = load(t), b = block(t);
+      let remaining = 0; for (let j = i; j < N; j++) remaining += pv(j * DT, sc.sun) * DT;
+      remaining *= 0.9;
+      const need = Math.max(b.floor - soc, 0) / 100 * CAP + 0.4 * Math.max(20 - Math.floor(t), 0);
+      const sunCharging = p - l >= 0.5;
+      let gridOK = false, waitFc = false;
+      if (b.key === 'night') gridOK = true;
+      if (b.key === 'noon') {
+        if (sc.mode === 'winter') gridOK = !sunCharging;
+        else if (t >= 14) gridOK = remaining < need; else waitFc = true;
+      }
+      const net = p - l;
+      let toBatt = 0, fromBatt = 0, imp = 0, exp = 0, gridToBatt = 0;
+      if (net >= 0) {
+        toBatt = Math.min(net, 5, (100 - soc) / 100 * CAP / DT); exp = net - toBatt;
+      } else if (soc > b.floor + 1e-6) {
+        fromBatt = Math.min(-net, 5, (soc - b.floor) / 100 * CAP / DT); imp = -net - fromBatt;
+      } else imp = -net;
+      if (gridOK && soc < b.floor - 1e-6) { gridToBatt = Math.min(4, (b.floor - soc) / 100 * CAP / DT); imp += gridToBatt; }
+      if (day === 2) out.push({ t, soc, floor:b.floor, key:b.key, pv:p, load:l, toBatt, fromBatt, gridToBatt, exp,
+                                impHome: imp - gridToBatt, imp, cheap: cheap(t), gridOK, waitFc });
+      soc = Math.min(100, Math.max(0, soc + (toBatt + gridToBatt - fromBatt) * DT / CAP * 100));
+    }
+  }
+  sim = out;
+}
+
+// ---------- chart ----------
+const X0 = 40, X1 = 712, Y0 = 14, Y1 = 290;
+const x = (t) => X0 + (X1 - X0) * t / 24, y = (v) => Y1 - (Y1 - Y0) * v / 100;
+const el = (name, attrs, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+
+function drawChart() {
+  const svg = document.getElementById('chart'); svg.innerHTML = '';
+  for (const [a, b] of [[0, 6], [13, 15], [22, 24]])
+    svg.append(el('rect', { x:x(a), y:Y0, width:x(b)-x(a), height:Y1-Y0, fill:'#2c4435', opacity:.55 }));
+  for (const v of [0, 25, 50, 75, 100]) {
+    svg.append(el('line', { x1:X0, x2:X1, y1:y(v), y2:y(v), stroke:'#333' }));
+    svg.append(el('text', { x:X0-6, y:y(v)+4, fill:'#9a9a9a', 'font-size':12, 'text-anchor':'end' }, v));
+  }
+  for (const h of [0, 6, 13, 15, 22]) svg.append(el('text', { x:x(h), y:Y1+18, fill:'#9a9a9a', 'font-size':12, 'text-anchor': h ? 'middle' : 'start' }, String(h).padStart(2,'0') + ':00'));
+  const peak = Math.max(...Object.values(SCEN).map(s => s.sun[2]));
+  let d = `M${x(0)},${Y1}`; sim.forEach(s => d += `L${x(s.t)},${Y1 - (Y1 - Y0) * 0.55 * s.pv / peak}`); d += `L${x(24)},${Y1}Z`;
+  svg.append(el('path', { d, fill:'#e6a117', opacity:.35 }));
+  d = ''; sim.forEach((s, i) => { d += (i ? 'L' : 'M') + x(s.t) + ',' + y(s.floor) + 'L' + x(s.t + DT) + ',' + y(s.floor); });
+  svg.append(el('path', { d, fill:'none', stroke:'#ddd', 'stroke-width':2, 'stroke-dasharray':'6 5' }));
+  svg.append(el('path', { id:'ghost', fill:'none', stroke:'#e0528a', 'stroke-width':2, opacity:.25, d: socPath(N) }));
+  svg.append(el('path', { id:'live', fill:'none', stroke:'#e0528a', 'stroke-width':3.5, 'stroke-linejoin':'round' }));
+  svg.append(el('line', { id:'cur', y1:Y0, y2:Y1, stroke:'#fff', 'stroke-dasharray':'3 3' }));
+  svg.append(el('circle', { id:'dot', r:6, fill:'#e0528a', stroke:'#fff', 'stroke-width':2 }));
+}
+const socPath = (n) => sim.slice(0, n + 1).map((s, i) => (i ? 'L' : 'M') + x(s.t) + ',' + y(s.soc)).join('');
+
+// ---------- current moment ----------
+const fmt = (v) => v.toFixed(1).replace('.', ',');
+function why(s) {
+  const f = Math.round(s.floor), atFloor = s.soc <= s.floor + 0.3;
+  const head = { night:`<b>Noc, prąd tani.</b> Próg stoi wysoko, na poziomie trzymania (${f}%), a sieć może ładować.`,
+                 noon:`<b>13–15, prąd tani.</b> Próg podnosi się do celu popołudniowego (${f}%).`,
+                 peak:`<b>Prąd drogi.</b> Próg schodzi nisko (${f}%), sieć nie ładuje.` }[s.key];
+  let act;
+  if (s.gridToBatt > 0.01) act = 'Bateria jest poniżej progu, więc sieć ją dobija. Dom też idzie z taniej sieci.';
+  else if (s.toBatt > 0.01 && s.exp > 0.01) act = 'Słońce zasila dom i ładuje baterię, reszta idzie do sieci.';
+  else if (s.toBatt > 0.01) act = 'Słońce zasila dom, a nadwyżka ładuje baterię.';
+  else if (s.exp > 0.01) act = 'Bateria pełna: słońce zasila dom, nadwyżka idzie do sieci.';
+  else if (s.fromBatt > 0.01) act = s.key === 'peak' ? 'Bateria jest powyżej progu, więc dom jedzie z baterii zamiast kupować drogi prąd.'
+                                                      : 'Bateria jest powyżej progu, więc dom z niej korzysta.';
+  else if (s.key === 'peak' && atFloor) act = '<span class="bad">Bateria doszła do progu: dom kupuje drogi prąd.</span>';
+  else if (s.key === 'noon' && s.waitFc) act = 'Bateria poniżej celu przestaje zasilać dom. Sieć jeszcze nie ładuje: o 14:00 zdecyduje prognoza słońca.';
+  else if (s.key === 'noon' && !s.gridOK && s.soc < s.floor - 0.3) act = 'Prognoza mówi, że słońce wystarczy, więc sieć nie dobija. Bateria czeka na słońce.';
+  else act = 'Bateria stoi na progu i czeka. Dom idzie z taniej sieci.';
+  return head + ' ' + act;
+}
+function show() {
+  const s = sim[st.i];
+  const hh = String(Math.floor(s.t)).padStart(2, '0'), mm = String(Math.round((s.t % 1) * 60)).padStart(2, '0');
+  document.getElementById('clock').textContent = `${hh}:${mm}`;
+  document.getElementById('soc').textContent = Math.round(s.soc) + '%';
+  const z = document.getElementById('zone'); z.textContent = s.cheap ? 'tani prąd' : 'drogi prąd'; z.className = 'pill ' + (s.cheap ? 'cheap' : 'exp');
+  document.getElementById('why').innerHTML = why(s);
+  document.getElementById('live').setAttribute('d', socPath(st.i));
+  const cx = x(s.t); const cur = document.getElementById('cur'); cur.setAttribute('x1', cx); cur.setAttribute('x2', cx);
+  const dot = document.getElementById('dot'); dot.setAttribute('cx', cx); dot.setAttribute('cy', y(s.soc));
+  const on = { 'f-sun-home': s.pv > 0.02, 'f-sun-batt': s.toBatt > 0.01, 'f-sun-grid': s.exp > 0.01,
+               'f-grid-home': s.impHome > 0.01, 'f-grid-batt': s.gridToBatt > 0.01, 'f-batt-home': s.fromBatt > 0.01 };
+  for (const id in on) document.getElementById(id).classList.toggle('on', on[id]);
+  document.getElementById('time').value = st.i;
+}
+function totals() {
+  let e = 0, c = 0, o = 0; sim.forEach(s => { (s.cheap ? (c += s.imp * DT) : (e += s.imp * DT)); o += s.exp * DT; });
+  const se = document.getElementById('s-exp'); se.textContent = fmt(e); se.style.color = e > 0.3 ? 'var(--bad)' : 'var(--ok)';
+  document.getElementById('s-cheap').textContent = fmt(c); document.getElementById('s-out').textContent = fmt(o);
+}
+function refresh() {
+  for (const k of ['hold', 'target', 'floor']) { document.getElementById(k).value = st[k]; document.getElementById(k + '-o').textContent = st[k] + '%'; }
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === st.scen));
+  document.querySelectorAll('#evening button').forEach(b => b.classList.toggle('on', b.dataset.k === st.eve));
+  simulate(); drawChart(); totals(); show();
+}
+
+// ---------- controls ----------
+for (const k in SCEN) { const b = document.createElement('button'); b.textContent = SCEN[k].name; b.dataset.k = k;
+  b.onclick = () => { st.scen = k; st.hold = SCEN[k].hold; st.target = SCEN[k].target; refresh(); }; document.getElementById('tabs').append(b); }
+for (const k in EVE) { const b = document.createElement('button'); b.textContent = EVE[k].name; b.dataset.k = k;
+  b.onclick = () => { st.eve = k; refresh(); }; document.getElementById('evening').append(b); }
+for (const k of ['hold', 'target', 'floor']) document.getElementById(k).oninput = (e) => { st[k] = +e.target.value; refresh(); };
+document.getElementById('time').oninput = (e) => { st.i = +e.target.value; show(); };
+const playBtn = document.getElementById('play');
+playBtn.onclick = () => { st.playing = !st.playing; playBtn.textContent = st.playing ? '❚❚' : '▶'; };
+setInterval(() => { if (st.playing) { st.i = (st.i + 1) % N; show(); } }, 70);
+const hp = new URLSearchParams(location.hash.slice(1));
+if (SCEN[hp.get('scen')]) { st.scen = hp.get('scen'); st.hold = SCEN[st.scen].hold; st.target = SCEN[st.scen].target; }
+if (EVE[hp.get('eve')]) st.eve = hp.get('eve');
+if (hp.has('i')) st.i = Math.min(N - 1, Math.max(0, +hp.get('i') || 0));
+refresh();
+if (!hp.has('i') && !matchMedia('(prefers-reduced-motion: reduce)').matches) playBtn.click();
+</script>
+</body>
+</html>
