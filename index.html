@@ -46,7 +46,7 @@
   .fl { fill:none; stroke-width:3.4; stroke-linecap:round; stroke-dasharray:1 9; opacity:.1; transition:opacity .5s; animation: dash 1s linear infinite; } .fl.on { opacity:1; }
   @keyframes dash { to { stroke-dashoffset:-10; } }
   .arc { opacity:.3; transition:opacity .6s; } .arc.on { opacity:1; }
-  #iaThr, #iaHatch { transition: transform 1.1s cubic-bezier(.3,1.3,.4,1); }
+  #iaThr, #iaHatch { transition: transform .7s cubic-bezier(.3,1.3,.4,1); }
   .gb { transform-box:fill-box; transform-origin:50% 100%; transition: transform 1s cubic-bezier(.3,1.25,.4,1); }
   .gv { transition: transform 1s cubic-bezier(.3,1.25,.4,1), opacity .4s; }
   .fade { transition: opacity .5s; }
@@ -484,7 +484,7 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
       : a.atFloor ? `Bateria dotknęła progu <b>${a.thr}%</b>. Niżej nie zejdzie, dom bierze z sieci.` : `Próg schodzi na <b>${a.thr}%</b>. Wszystko powyżej zasila dom.`;
     if (txt !== lastSay) { lastSay = txt; $('iaSay').innerHTML = tz + txt; } }
   let prevT = performance.now();
-  function loopA(now) { const dt = Math.min(.1, (now - prevT) / 1000); prevT = now; if (playA) { tA = (tA + dt * 24 / 44) % 24; drawA(); } requestAnimationFrame(loopA); }
+  function loopA(now) { const dt = Math.min(.1, (now - prevT) / 1000); prevT = now; if (playA) { tA = (tA + dt * 24 / 22) % 24; drawA(); } requestAnimationFrame(loopA); }
   $('ia').onclick = () => { playA = !playA; }; drawA(); requestAnimationFrame(loopA);
 
   // B: trzy progi, potem czynniki zewnętrzne
@@ -507,7 +507,7 @@ $('edRange').oninput = (e) => { stopTour(); const v = +e.target.value; if (sel.p
     const f = $('ibFac'); if (s.fac) { const cx = BX[s.fac[1]], x0 = Math.min(360 - 196, Math.max(6, cx - 95)); $('ibFacR').setAttribute('x', x0); $('ibFacT').setAttribute('x', x0 + 95); $('ibFacT').textContent = s.fac[0];
       const top = s.sun ? 78 : Math.max(62, BASE - s.v[s.fac[1]] - 4); $('ibArr').setAttribute('d', `M${cx},58 V${top} m-4,-4 l4,4 l4,-4`); f.setAttribute('opacity', 1); } else f.setAttribute('opacity', 0);
     $('ibSay').innerHTML = s.say; }
-  function nextB() { clearTimeout(timerB); if (playB) timerB = setTimeout(() => { k = (k + 1) % STEPS.length; drawB(); nextB(); }, 4200); }
+  function nextB() { clearTimeout(timerB); if (playB) timerB = setTimeout(() => { k = (k + 1) % STEPS.length; drawB(); nextB(); }, 3300); }
   $('ibTabA').onclick = () => { k = 0; drawB(); nextB(); }; $('ibTabB').onclick = () => { k = 3; drawB(); nextB(); };
   $('ib').onclick = () => { k = (k + 1) % STEPS.length; drawB(); nextB(); };
   drawB(); nextB();
